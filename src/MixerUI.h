@@ -442,7 +442,7 @@ public:
             // output
             {
                 auto* out = app.song.track (t->output);
-                bevel (rows.output, out != nullptr ? out->name : app.song.pget ("ioMain", "").toString().isNotEmpty() ? app.song.pget ("ioMain", "").toString() : (t->kind == Track::Bus || master ? juce::String ("St Out") : juce::String (insp ? "Stereo Out" : "St Out")), juce::Colour (0xff676767), ink);
+                bevel (rows.output, out != nullptr ? out->name : app.song.pget ("ioMain", "").toString().isNotEmpty() ? app.song.pget ("ioMain", "").toString() : (t->kind == Track::Bus || master ? juce::String ("Stereo Out") : juce::String ("Stereo Out")), juce::Colour (0xff676767), ink);
             }
             emptySlot (rows.group, "Group");
             if (t->group > 0) { g.setColour (ink); g.setFont (Theme::font (10.5f)); g.drawText ("Group " + juce::String (t->group), rows.group, juce::Justification::centred); }
@@ -1261,7 +1261,7 @@ public:
     void resized() override
     {
         auto r = getLocalBounds();
-        bar.setBounds (r.removeFromTop (37));
+        bar.setBounds (r.removeFromTop (40));
         labels.setVisible (bar.showLabels);
         if (bar.showLabels) labels.setBounds (r.removeFromLeft (Mix::labelW));
         viewport.setBounds (r);

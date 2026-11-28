@@ -11,7 +11,7 @@
 // are hovered or switched on.
 // ======================================================================================================================
 
-namespace Layout { inline int headerW = 325, trackH = 65; constexpr int rulerH = 38, chordH = 22, markerH = 18, tempoH = 34, sigH = 18; }
+namespace Layout { inline int headerW = 325, trackH = 65; constexpr int rulerH = 41, chordH = 22, markerH = 18, tempoH = 34, sigH = 18; }
 
 namespace Theme
 {
@@ -33,16 +33,9 @@ namespace Theme
         button background is drawn with this so that the whole window shares the same surface. */
     inline void drawGlass (juce::Graphics& g, juce::Rectangle<float> r, float radius, bool lifted = false)
     {
-        // one material for every group, segment and button: a soft vertical gradient, a bright hairline along the top inside edge and a dark hairline outside
-        const float rad = juce::jmin (radius, 8.0f);
-        g.setGradientFill (juce::ColourGradient (juce::Colours::white.withAlpha (lifted ? 0.20f : 0.125f), 0.0f, r.getY(),
-                                                 juce::Colours::white.withAlpha (lifted ? 0.11f : 0.045f), 0.0f, r.getBottom(), false));
-        g.fillRoundedRectangle (r, rad);
-        g.setColour (juce::Colours::black.withAlpha (0.38f)); g.drawRoundedRectangle (r.expanded (0.5f), rad + 0.5f, 1.0f);
-        juce::Path top; top.addRoundedRectangle (r.getX() + 0.5f, r.getY() + 0.5f, r.getWidth() - 1.0f, juce::jmax (2.0f, rad * 2.0f), rad, rad, true, true, false, false);
-        g.saveState(); g.reduceClipRegion (r.getSmallestIntegerContainer().withHeight (2));
-        g.setColour (juce::Colours::white.withAlpha (lifted ? 0.30f : 0.20f)); g.strokePath (top, juce::PathStrokeType (1.0f));
-        g.restoreState();
+        // Logic Pro 13: one flat grey surface for every group, segment and button (the old gradient and borders are gone)
+        g.setColour (lifted ? juce::Colour (0xff434343) : juce::Colour (0xff373737));
+        g.fillRoundedRectangle (r, juce::jmin (radius, 8.0f));
     }
 
     inline const char* const accentNames[] = { "Blue", "Green", "Orange", "Violet", "Pink" };
@@ -811,7 +804,7 @@ public:
     int widthFor() const
     {
         int w = 0;
-        for (auto& l : labels) w += (int) juce::GlyphArrangement::getStringWidth (Theme::font (13.0f), l) + 40;
+        for (auto& l : labels) w += (int) juce::GlyphArrangement::getStringWidth (Theme::font (16.3f), l) + 44;
         return w;
     }
     void paint (juce::Graphics& g) override
@@ -820,11 +813,11 @@ public:
         int x = 0;
         for (int i = 0; i < labels.size(); ++i)
         {
-            const int w = (int) juce::GlyphArrangement::getStringWidth (Theme::font (13.0f), labels[i]) + 40;
+            const int w = (int) juce::GlyphArrangement::getStringWidth (Theme::font (16.3f), labels[i]) + 44;
             juce::Rectangle<int> c (x, 0, w, getHeight());
             if (i > 0) { g.setColour (juce::Colours::white.withAlpha (0.10f)); g.fillRect (x, 4, 1, getHeight() - 8); }
             if (hover == i) { g.setColour (Theme::fillSoft()); g.fillRoundedRectangle (c.toFloat().reduced (2.0f), 5.0f); }
-            g.setColour (Theme::text); g.setFont (Theme::font (13.0f));
+            g.setColour (Theme::text); g.setFont (Theme::font (16.3f));
             g.drawText (labels[i], c.withTrimmedLeft (10).withTrimmedRight (20), juce::Justification::centredLeft);
             juce::Path p; const float cx = (float) c.getRight() - 12.0f, cy = (float) c.getCentreY();
             p.startNewSubPath (cx - 3.5f, cy - 1.5f); p.lineTo (cx, cy + 2.0f); p.lineTo (cx + 3.5f, cy - 1.5f);
@@ -838,8 +831,8 @@ public:
     {
         const int i = at (e.x);
         if (i < 0 || ! onPick) return;
-        int x = 0; for (int k = 0; k < i; ++k) x += (int) juce::GlyphArrangement::getStringWidth (Theme::font (13.0f), labels[k]) + 40;
-        const int w = (int) juce::GlyphArrangement::getStringWidth (Theme::font (13.0f), labels[i]) + 40;
+        int x = 0; for (int k = 0; k < i; ++k) x += (int) juce::GlyphArrangement::getStringWidth (Theme::font (16.3f), labels[k]) + 44;
+        const int w = (int) juce::GlyphArrangement::getStringWidth (Theme::font (16.3f), labels[i]) + 44;
         onPick (i, localAreaToGlobal (juce::Rectangle<int> (x, 0, w, getHeight())));
     }
 private:
@@ -847,7 +840,7 @@ private:
     int at (int px) const
     {
         int x = 0;
-        for (int i = 0; i < labels.size(); ++i) { x += (int) juce::GlyphArrangement::getStringWidth (Theme::font (13.0f), labels[i]) + 40; if (px < x) return i; }
+        for (int i = 0; i < labels.size(); ++i) { x += (int) juce::GlyphArrangement::getStringWidth (Theme::font (16.3f), labels[i]) + 44; if (px < x) return i; }
         return -1;
     }
 };

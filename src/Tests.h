@@ -1000,7 +1000,7 @@ private:
             NewProjectOptions o; o.tempo = 120; app.newProject (o);
             app.showGlobal = true; app.snapMode = 0;
             const double ppb = hooks.ppb();
-            hooks.clickRuler ({ (int) (8 * ppb + 2), 38 });             // marker lane, just after the line of bar 3 (beat 8)
+            hooks.clickRuler ({ (int) (8 * ppb + 2), Layout::rulerH + 2 });             // marker lane, just after the line of bar 3 (beat 8)
             check ("clicking the marker lane adds a marker on the bar line", app.song.markers.size() == 1 && near (app.song.markers[0].beat, 8.0), app.song.markers.empty() ? juce::String() : juce::String (app.song.markers[0].beat));
             hooks.clickRuler ({ (int) (16 * ppb + 2), 30 + Layout::markerH + 15 }); // tempo lane at bar 5
             check ("clicking the tempo lane adds a tempo change", app.song.tempoPoints.size() == 1 && near (app.song.tempoPoints[0].beat, 16.0) && near (app.song.tempoPoints[0].bpm, 120.0));

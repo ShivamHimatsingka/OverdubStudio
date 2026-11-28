@@ -535,7 +535,7 @@ public:
                 }
 
                 g.setColour (juce::Colour (0xfff2f2f2));
-                g.setFont (Theme::font (15.0f));
+                g.setFont (Theme::font (16.3f));
                 g.drawText (t.name, nameRect (r), juce::Justification::centredLeft, true);
                 if (app.showAutomation)
                 {
@@ -810,7 +810,7 @@ private:
         auto half = [&] (juce::Rectangle<int> q, const char* t, bool on, juce::Colour fill, juce::Colour ink, bool ls_, bool rs_)
         {
             if (on) { juce::Path p; auto f = q.toFloat().reduced (1.0f); p.addRoundedRectangle (f.getX(), f.getY(), f.getWidth(), f.getHeight(), 3.5f, 3.5f, ls_, rs_, ls_, rs_); g.setColour (fill); g.fillPath (p); }
-            g.setColour (on ? juce::Colour (0xff15161a) : juce::Colour (0xfff0f0f0)); g.setFont (Theme::font (13.0f)); g.drawText (t, q, juce::Justification::centred);
+            g.setColour (on ? juce::Colour (0xff15161a) : juce::Colour (0xfff0f0f0)); g.setFont (Theme::font (14.5f)); g.drawText (t, q, juce::Justification::centred);
         };
         half (l, ls, lon, lcol, lInk, true, ! hasRight);
         if (hasRight) { g.setColour (juce::Colour (0xff505051)); g.fillRect ((float) rt.getX() - 0.5f, (float) rt.getY() + 3.0f, 1.0f, (float) rt.getHeight() - 6.0f); half (rt, rs, ron, rcol, rInk, false, true); }
@@ -883,7 +883,7 @@ public:
         const int rh = Layout::rulerH;
         g.setColour (juce::Colour (0xff141414)); g.fillRect (0, 0, getWidth(), 19);                      // Logic's ruler: bar numbers on a lighter band, beat ticks on a darker one
         g.setColour (juce::Colour (0xff131414)); g.fillRect (0, 19, getWidth(), rh - 19);
-        g.setFont (Theme::font (15.0f));
+        g.setFont (Theme::font (14.0f));
         const int firstBar = juce::jmax (0, tm.barAt (scrollX / ppb) - 1), lastBar = tm.barAt (juce::jmin (endBeat, (scrollX + getWidth()) / ppb)) + 1;
         for (int b = firstBar; b <= lastBar; ++b)
         {
@@ -898,9 +898,16 @@ public:
             if (unit * ppb >= 14)
                 for (double q = unit; q < len - 1.0e-9; q += unit) { g.setColour (juce::Colour (0xff5a5a5a)); g.fillRect ((int) ((start + q) * ppb) - scrollX, rh - 9, 1, 8); }
         }
+        {   // beyond the end of the project the bar-number row is hatched with diagonal stripes, as in Logic Pro 13
+            const int hx = juce::jmax (0, (int) (endBeat * ppb) - scrollX);
+            g.saveState(); g.reduceClipRegion (juce::Rectangle<int> (hx, 0, getWidth() - hx, 19));
+            g.setColour (juce::Colour (0xff1e1e1f));
+            for (int x = hx - 24; x < getWidth() + 24; x += 7) g.drawLine ((float) x, 20.0f, (float) x + 20.0f, 0.0f, 2.0f);
+            g.restoreState();
+        }
         juce::Rectangle<float> cb ((float) (s.cycleStart * ppb) - scrollX, 0.0f, (float) ((s.cycleEnd - s.cycleStart) * ppb), 19.0f);
         if (s.cycleOn) { g.setColour (juce::Colour (0xff958128)); g.fillRect (cb); g.setColour (juce::Colour (0xfff2f2f2)); g.drawText (juce::String (tm.barAt (s.cycleStart) + 1), (int) cb.getX() + 5, 1, 50, 18, juce::Justification::centredLeft); }
-        else { g.setColour (juce::Colours::white.withAlpha (0.10f)); g.fillRect (cb); }
+        else { g.setColour (juce::Colours::white.withAlpha (0.03f)); g.fillRect (cb); }
         if (s.punchOn)                                           // the punch range: where recording is allowed
         {
             g.setColour (Theme::rec); g.fillRect ((float) (s.punchIn * ppb) - scrollX, 0.0f, (float) ((s.punchOut - s.punchIn) * ppb), 3.0f);
@@ -1365,7 +1372,7 @@ public:
                 g.setColour (body); g.fillRoundedRectangle (rf, 5.0f);
                 g.setColour (body.darker (0.35f)); g.drawRoundedRectangle (rf.reduced (0.5f), 5.0f, 1.0f);
                 g.setColour (juce::Colours::white.withAlpha (r.mute ? 0.5f : 0.96f));
-                g.setFont (Theme::font (13.0f));
+                g.setFont (Theme::font (14.0f));
                 g.drawText (juce::String (r.locked ? "(locked) " : "") + (r.mute ? "(muted) " : "") + r.name + (r.loop ? "  (loop)" : "") + (r.takeGroup != 0 && r.isAudio() ? "  (comp)" : (r.takeGroup != 0 ? "  (takes)" : "")) + (r.reverse ? "  (reversed)" : "") + (r.flex ? "  (tempo sync)" : ""), rr.withHeight (15).reduced (5, 0), juce::Justification::centredLeft, true);
                 if (r.isAudio()) paintWave (g, r, rr.withTrimmedTop (16).reduced (0, 2), sel ? juce::Colour (0xd0141518) : juce::Colours::white.withAlpha (0.85f));       // as in Logic: dark wave on the bright selected region, light on a dimmer one
                 else if (t.kind == Track::Audio)
@@ -2115,8 +2122,8 @@ public:
     void resized() override
     {
         auto r = getLocalBounds();
-        auto bar = r.removeFromTop (37);
-        const int by = 7, bh = 23;
+        auto bar = r.removeFromTop (40);
+        const int by = 8, bh = 24;
         menus.setBounds (9, by, menus.widthFor(), bh);
         int x = 9 + menus.getWidth() + 12;
         autoBtn.setBounds (x, by, 35, bh); x += 41; flexBtn.setBounds (x, by, 35, bh); x += 47;
