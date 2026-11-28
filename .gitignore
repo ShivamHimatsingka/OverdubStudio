@@ -1,0 +1,12 @@
+# build output and local artefacts
+build/
+build-asan/
+dist/
+shots/
+*.dmg
+.DS_Store
+# large model weights (fetch or convert them; see README)
+models/
+# Apple window captures made while measuring Logic Pro (not redistributed)
+ref/logic/
+# JUCE is added as a submodule

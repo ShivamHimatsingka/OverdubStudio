@@ -1,0 +1,346 @@
+windows: 1
+AXWindow (0,39 1710x1073) title="Untitled 4 - Tracks"
+ AXButton (8,46 12x14)
+ AXButton (48,46 12x14)
+  AXGroup (47,45 14x16)
+   AXGroup (47,45 14x16)
+ AXButton (28,46 12x14)
+ AXImage (783,43 18x18) title="Untitled 4"
+ AXStaticText (802,44 125x16) val="Untitled 4 - Tracks"
+ AXGroup (10,63 1690x58) desc="Control Bar"
+  AXGroup (580,67 549x48) desc="Control Bar"
+   AXPopUpButton (1113,67 16x48) title="Custom" desc="Display Mode" val="Custom"
+   AXGroup (579,91 150x25) desc="Playhead Position"
+    AXSlider (587,92 47x18) desc="bar" val="1"
+    AXSlider (642,92 13x18) desc="beat" val="1"
+    AXSlider (663,92 13x18) desc="division" val="1"
+    AXSlider (684,92 36x18) desc="tick" val="1"
+   AXGroup (579,69 150x25) desc="Playhead Position"
+    AXSlider (585,69 24x18) desc="hour" val="1"
+    AXSlider (613,69 24x18) desc="minute" val="0"
+    AXSlider (641,69 24x18) desc="second" val="0"
+    AXSlider (669,69 24x18) desc="frame" val="0"
+    AXSlider (697,69 24x18) desc="sub frame" val="0"
+   AXPopUpButton (729,68 64x22) desc="Sample Rate" val="44.1 kHz"
+   AXPopUpButton (729,94 64x22) desc="I/O Buffer Size" val="1,024"
+   AXSlider (793,69 102x25) desc="Tempo" val="120"
+   AXPopUpButton (794,91 100x22)
+   AXPopUpButton (895,68 71x22) desc="Time Signature" val="4/4"
+   AXPopUpButton (967,68 61x22) desc="Key Signature" val="C Major"
+   AXSlider (966,92 63x25) val="2275989069496320"
+   AXPopUpButton (926,94 39x22) val="/16"
+  AXCheckBox (530,76 38x30) title="Cycle" desc="Cycle" val="0"
+  AXButton (497,76 33x30) title="Flashback Capture" desc="Flashback Capture" val="0"
+  AXCheckBox (464,76 33x30) title="Free Tempo Recording" desc="Free Tempo Recording" val="0"
+  AXCheckBox (427,76 37x30) title="Record" desc="Record" val="0"
+  AXCheckBox (390,76 37x30) title="Play" desc="Play" val="0"
+  AXButton (353,76 37x30) title="Stop" desc="Stop" val="0"
+  AXCheckBox (1141,76 33x30) title="Replace" desc="Replace" val="0"
+  AXCheckBox (1174,76 33x30) title="Tuner" desc="Tuner" val="0"
+  AXCheckBox (1207,76 34x30) title="Solo" desc="Solo" val="0"
+  AXCheckBox (1265,76 33x30) title="Count In" desc="Count In" val="1"
+  AXCheckBox (1298,76 34x30) title="Metronome Click" desc="Metronome Click" val="1"
+  AXCheckBox (12,76 33x30) title="Library" desc="Library" val="1"
+  AXCheckBox (45,76 33x30) title="Inspector" desc="Inspector" val="1"
+  AXCheckBox (78,76 33x30) title="Quick Help" desc="Quick Help" val="0"
+  AXCheckBox (111,76 34x30) title="Toolbar" desc="Toolbar" val="0"
+  AXCheckBox (169,76 33x30) title="Smart Controls" desc="Smart Controls" val="0"
+  AXCheckBox (202,76 33x30) title="Mixer" desc="Mixer" val="1"
+  AXCheckBox (235,76 34x30) title="Editors" desc="Editors" val="0"
+  AXCheckBox (1565,76 33x30) title="List Editors" desc="List Editors" val="0"
+  AXCheckBox (1598,76 33x30) title="Note Pads" desc="Note Pads" val="0"
+  AXCheckBox (1631,76 33x30) title="Loop Browser" desc="Loop Browser" val="0"
+  AXCheckBox (1664,76 34x30) title="Browsers" desc="Browsers" val="0"
+ AXGroup (228,126 235x986) desc="Inspector"
+  AXList (228,126 235x985)
+   AXGroup (228,126 235x219)
+    AXScrollArea (228,164 235x180)
+     AXOutline (227,163 237x182)
+      AXRow (228,164 235x20)
+       AXTextField (243,164 102x20) val="Mute:"
+       AXCheckBox (347,164 110x20) val="0"
+      AXRow (228,184 235x20)
+       AXTextField (243,184 102x20) val="Loop:"
+       AXCheckBox (347,184 110x20) val="0"
+      AXRow (228,204 235x20)
+       AXPopUpButton (243,204 102x20) val="Quantize"
+       AXPopUpButton (347,204 110x20) val="Off"
+      AXRow (228,224 235x20)
+       AXTextField (243,224 102x20) val="Q-Swing:"
+       AXSlider (347,224 110x20) val="50"
+      AXRow (228,244 235x20)
+       AXTextField (243,244 102x20) val="Transpose:"
+       AXSlider (347,244 110x20) val="0"
+      AXRow (228,264 235x20)
+       AXTextField (243,264 102x20) val="-"
+       AXTextField (347,264 110x20) val="-"
+      AXRow (228,284 235x20)
+       AXTextField (243,284 102x20) val="Pitch Source:"
+       AXPopUpButton (347,284 110x20) val="Off"
+      AXRow (228,304 235x20)
+       AXTextField (243,304 102x20) val="Velocity Offset:"
+       AXSlider (347,304 110x20) val="0"
+      AXRow (228,324 235x20)
+       AXGroup (228,324 118x20)
+        AXDisclosureTriangle (233,324 13x20) val="0"
+        AXTextField (246,324 99x20) val=" More"
+       AXTextField (347,324 110x20) val=" More"
+      AXColumn (228,164 118x180)
+      AXColumn (346,164 117x180)
+    AXDisclosureTriangle (228,133 29x23) val="1"
+    AXStaticText (307,135 146x20) val="MIDI Defaults"
+    AXStaticText (258,135 47x20) val="Region:"
+   AXGroup (228,345 235x38)
+    AXDisclosureTriangle (228,352 29x23) val="0"
+    AXStaticText (258,354 39x20) val="Track:"
+    AXTextField (302,354 152x20) val="Inst 1"
+   AXGroup (228,383 235x728)
+    AXLayoutArea (228,383 235x728) desc="Mixer"
+     AXLayoutItem (228,125 118x986) desc="Inst 1"
+      AXTextField (228,1087 117x24) desc="name" val="Inst 1"
+      AXButton (251,1059 33x18) desc="mute" val="off"
+      AXButton (287,1059 33x18) desc="solo" val="off"
+      AXSlider (258,877 20x180) desc="volume fader" val="173"
+       AXValueIndicator (257,910 22x46) desc="fader knob"
+      AXTextField (251,859 33x18) title="volume fader level, 0.0 dB" desc="volume fader level"
+      AXButton (287,859 33x18) title="peak level meter" desc="peak level meter" val="signal clipping off"
+      AXSlider (267,817 37x37) desc="pan" val="0"
+       AXStaticText (267,817 37x37) desc="knob readout"
+      AXGroup (251,792 69x18) desc="Read, automation enabled"
+       AXCheckBox (251,792 20x18) desc="automation" val="1"
+       AXButton (271,792 49x18) desc="list"
+      AXPopUpButton (252,769 67x18) title="group, Group" desc="group"
+      AXButton (251,746 69x18) desc="Stereo Output"
+      AXButton (251,720 50x18) desc="send button"
+      AXButton (251,675 69x18) desc="audio plug-in"
+      AXGroup (251,650 69x18) desc="Pianoteq 9"
+       AXCheckBox (251,650 20x18) desc="bypass" val="0"
+       AXButton (271,650 32x18) desc="open"
+       AXButton (303,650 17x18) desc="list"
+      AXButton (251,623 69x18) desc="MIDI plug-in"
+      AXButton (251,588 69x31) desc="EQ" val="off"
+      AXButton (251,577 69x9) desc="gain reduction meter" val="off"
+      AXButton (251,556 69x18) desc="setting"
+      AXButton (228,556 23x18) desc="library indicator, (null)" val="off"
+      AXButton (228,650 23x18) desc="library indicator, Pianoteq 9" val="on"
+     AXLayoutItem (346,125 118x986) desc="Stereo Out"
+      AXTextField (346,1087 117x24) desc="name" val="Stereo Out"
+      AXButton (369,1059 33x18) desc="mute" val="off"
+      AXButton (405,1039 33x18) desc="bounce" val="off"
+      AXSlider (376,877 20x180) desc="volume fader" val="173"
+       AXValueIndicator (375,910 22x46) desc="fader knob"
+      AXTextField (369,859 33x18) title="volume fader level, 0.0 dB" desc="volume fader level"
+      AXButton (405,859 33x18) title="peak level meter" desc="peak level meter" val="signal clipping off"
+      AXSlider (385,817 37x37) desc="pan" val="0"
+       AXStaticText (385,817 37x37) desc="knob readout"
+      AXGroup (369,792 69x18) desc="Read, automation enabled"
+       AXCheckBox (369,792 20x18) desc="automation" val="1"
+       AXButton (389,792 49x18) desc="list"
+      AXPopUpButton (370,769 67x18) title="group, Group" desc="group"
+      AXButton (369,675 69x18) desc="audio plug-in"
+      AXButton (369,650 69x18) desc="channel mode" val="Stereo"
+      AXButton (369,693 69x18) desc="mastering assistant"
+      AXButton (369,588 69x31) desc="EQ" val="off"
+      AXButton (369,577 69x9) desc="gain reduction meter" val="off"
+      AXButton (369,556 69x18) desc="setting"
+      AXButton (346,556 23x18) desc="library indicator, (null)" val="off"
+ AXGroup (0,126 226x986) desc="Library"
+  AXGroup (0,126 226x986) desc="Library"
+   AXGroup (0,126 226x986)
+    AXGroup (0,126 226x36)
+     AXStaticText (42,135 48x18) val="Library"
+     AXPopUpButton (97,135 87x18) val="All Sounds"
+    AXSplitGroup (0,162 226x871)
+     AXGroup (0,162 226x107)
+     AXSplitter (0,269 226x0) val="107"
+     AXGroup (0,269 226x37)
+      AXTextField (9,275 208x25)
+       AXButton (11,277 25x22)
+     AXGroup (0,306 227x727)
+      AXBrowser (-1,305 229x729) desc="Library"
+       AXScrollArea (0,306 227x727)
+        AXScrollArea (0,306 227x727)
+         AXList (-1,305 229x370)
+         AXScrollBar (209,305 18x729) val="0"
+        AXScrollBar (-1,1016 229x18) val="0"
+     AXGroup (0,1032 226x1)
+    AXGroup (0,1033 226x42)
+     AXGroup (0,1074 226x1)
+     AXGroup (0,1033 226x42)
+      AXGroup (35,1039 160x25)
+       AXButton (35,1043 156x21) desc="Get More Sounds"
+       AXUnknown (180,1039 15x15) desc="9 available sound packs"
+    AXGroup (0,1075 226x37)
+     AXPopUpButton (9,1082 41x23) desc="tools"
+     AXButton (56,1082 72x23) title="Revert"
+     AXButton (145,1082 72x23) title="Save…"
+ AXGroup (465,126 1245x330) desc="Tracks"
+  AXGroup (465,126 1245x37) desc="Tracks"
+   AXButton (474,134 35x23) desc="Leave Folder"
+   AXGroup (515,134 225x23)
+    AXMenuButton (515,134 61x23) desc="Edit"
+    AXMenuButton (576,134 96x23) desc="Functions"
+    AXMenuButton (672,134 66x23) desc="View"
+   AXGroup (745,134 67x23)
+    AXCheckBox (745,134 33x23) desc="Show/Hide Live Loops Grid" val="0"
+    AXCheckBox (778,134 32x23) desc="Show/Hide Tracks area" val="1"
+   AXGroup (817,134 67x23)
+    AXCheckBox (817,134 33x23) desc="Show/Hide Automation" val="0"
+    AXCheckBox (850,134 32x23) desc="Show/Hide Flex" val="0"
+   AXCheckBox (889,134 37x23) desc="Catch Playhead" val="0"
+   AXGroup (978,134 89x23)
+    AXMenuButton (978,134 44x23) desc="Left Click Tool, Pointer Tool"
+    AXMenuButton (1022,134 43x23) desc="Command-Click Tool, Marquee Tool"
+   AXStaticText (1075,133 37x25) val="Snap:"
+   AXPopUpButton (1114,133 166x23) val="Smart"
+   AXStaticText (1288,133 35x25) val="Drag:"
+   AXPopUpButton (1325,133 107x23) desc="Drag Mode" val="X-Fade"
+   AXCheckBox (1439,131 33x25) title="Waveform Zoom" desc="Waveform Zoom" val="0"
+   AXGroup (1478,133 67x23)
+    AXCheckBox (1478,133 33x23) desc="Vertical Auto Zoom" val="0"
+    AXCheckBox (1511,133 32x23) desc="Horizontal Auto Zoom" val="0"
+   AXSlider (1572,132 48x25) desc="Vertical Zoom" val="0.5543766617774963"
+    AXValueIndicator (1590,137 14x15) val="0.5543766617774963"
+   AXSlider (1646,132 49x25) desc="Horizontal Zoom" val="0.1987562775611877"
+    AXValueIndicator (1652,137 14x15) val="0.1987562775611877"
+  AXGroup (465,163 1245x293) desc="Tracks"
+   AXSplitGroup (465,163 1245x293)
+    AXSplitGroup (465,163 1245x38)
+     AXGroup (465,163 325x38) desc="Tracks legend"
+      AXButton (474,171 35x23) desc="Add Tracks   ⌥⌘N" val="0"
+      AXButton (517,171 35x23) desc="New Track with Duplicate Settings   ⌘D" val="0"
+      AXCheckBox (746,171 35x23) desc="Show/Hide Global Tracks   G" val="0"
+     AXScrollArea (790,163 920x38)
+      AXLayoutArea (790,163 920x38) desc="Tracks time ruler"
+       AXLayoutItem (799,163 193x20) desc="cycle region" val="0"
+       AXValueIndicator (794,183 10x19) desc="Playhead thumb" val="164926744166400"
+       AXValueIndicator (789,163 10x20) desc="Start Marker" val="0"
+       AXValueIndicator (6943,163 10x20) desc="End Marker" val="2111062325329920"
+      AXScrollBar (1693,162 18x40) val="0"
+    AXSplitGroup (465,201 1245x255)
+     AXScrollArea (465,201 325x255)
+      AXGroup (465,201 325x255) desc="Tracks header"
+       AXLayoutItem (465,201 325x65) desc="Track 1 “Inst 1”"
+        AXRadioButton (470,201 20x65) desc="Has Focus" val="1"
+        AXSplitter (465,260 325x6) desc="Individual Track Zoom" val="0"
+        AXCheckBox (541,234 22x19) desc="Mute" val="0"
+        AXCheckBox (563,234 21x19) desc="Solo" val="0"
+        AXCheckBox (588,234 22x19) desc="Record Enable" val="0"
+        AXCheckBox (610,234 21x19) desc="Input Monitoring" val="0"
+        AXSlider (754,230 25x25) val="64"
+         AXValueIndicator (760,215 33x33) desc="0 Pan"
+        AXSlider (636,234 111x18) desc="Volume" val="173"
+         AXValueIndicator (704,234 18x18) desc="Volume"
+        AXTextField (538,210 238x18) desc="Inst 1" val="0"
+      AXScrollBar (464,439 327x18) val="0"
+     AXScrollArea (790,201 920x255)
+      AXGroup (790,201 6162x255) desc="Tracks contents"
+       AXLayoutArea (790,201 281474976710656x65) desc="Track 1 “Inst 1”" val="0"
+       AXLayoutArea (790,266 920x190) val="0"
+      AXScrollBar (789,439 922x18) val="0"
+       AXValueIndicator (791,444 137x12) val="0"
+       AXButton (790,440 0x0)
+       AXButton (790,440 0x0)
+       AXButton (928,444 781x12)
+       AXButton (790,444 1x12)
+      AXScrollBar (1693,200 18x257) val="0"
+ AXGroup (465,458 1245x654) desc="Mixer"
+  AXGroup (465,458 1245x37) desc="Mixer"
+   AXButton (474,466 35x23) desc="Leave Folder"
+   AXGroup (515,466 213x23)
+    AXMenuButton (515,466 61x23) desc="Edit"
+    AXMenuButton (576,466 84x23) desc="Options"
+    AXMenuButton (660,466 66x23) desc="View"
+   AXStaticText (735,466 107x25) val="Sends on Faders:"
+   AXCheckBox (843,466 32x23) title="Sends on Faders:" val="0"
+   AXPopUpButton (875,466 118x23) val="Off"
+   AXRadioGroup (1032,466 172x23)
+    AXRadioButton (1032,466 64x23) desc="Single" val="0"
+    AXRadioButton (1096,466 65x23) desc="Tracks" val="1"
+    AXRadioButton (1161,466 41x23) desc="All" val="0"
+   AXMenuButton (1588,465 41x23)
+   AXRadioGroup (1635,465 67x23)
+    AXRadioButton (1635,465 33x23) desc="Narrow Channel Strips" val="1"
+    AXRadioButton (1668,465 32x23) desc="Wide Channel Strips" val="0"
+  AXLayoutArea (465,495 1245x617) desc="Mixer"
+   AXLayoutItem (557,495 67x617) desc="Inst 1"
+    AXTextField (557,1082 66x24) desc="name" val="Inst 1"
+    AXButton (561,1059 28x18) desc="mute" val="off"
+    AXButton (591,1059 28x18) desc="solo" val="off"
+    AXSlider (564,877 20x180) desc="volume fader" val="173"
+     AXValueIndicator (563,910 22x46) desc="fader knob"
+    AXTextField (562,858 27x18) title="volume fader level, 0.0 dB" desc="volume fader level"
+    AXButton (591,858 27x18) title="peak level meter" desc="peak level meter" val="signal clipping off"
+    AXSlider (572,816 37x37) desc="pan" val="0"
+     AXStaticText (572,816 37x37) desc="knob readout"
+    AXGroup (561,754 58x18) desc="Read, automation enabled"
+     AXCheckBox (561,754 20x18) desc="automation" val="1"
+     AXButton (581,754 38x18) desc="list"
+    AXPopUpButton (562,731 56x18) title="group" desc="group"
+    AXButton (561,708 58x18) desc="Stereo Output"
+    AXButton (561,682 40x18) desc="send button"
+    AXButton (561,638 58x18) desc="audio plug-in"
+    AXGroup (561,612 58x18) desc="Pianoteq 9"
+     AXCheckBox (561,612 20x18) desc="bypass" val="0"
+     AXButton (581,612 21x18) desc="open"
+     AXButton (602,612 17x18) desc="list"
+    AXButton (561,586 58x18) desc="MIDI plug-in"
+    AXButton (561,552 58x29) desc="EQ" val="off"
+    AXButton (561,539 58x9) desc="gain reduction meter" val="off"
+    AXButton (561,517 58x18) desc="setting"
+   AXLayoutItem (624,495 67x617) desc="Stereo Out"
+    AXTextField (624,1082 66x24) desc="name" val="Stereo Out"
+    AXButton (628,1059 28x18) desc="mute" val="off"
+    AXButton (658,1039 28x18) desc="bounce" val="off"
+    AXSlider (631,877 20x180) desc="volume fader" val="173"
+     AXValueIndicator (630,910 22x46) desc="fader knob"
+    AXTextField (629,858 27x18) title="volume fader level, 0.0 dB" desc="volume fader level"
+    AXButton (658,858 27x18) title="peak level meter" desc="peak level meter" val="signal clipping off"
+    AXSlider (639,816 37x37) desc="pan" val="0"
+     AXStaticText (639,816 37x37) desc="knob readout"
+    AXGroup (628,754 58x18) desc="Read, automation enabled"
+     AXCheckBox (628,754 20x18) desc="automation" val="1"
+     AXButton (648,754 38x18) desc="list"
+    AXPopUpButton (629,731 56x18) title="group" desc="group"
+    AXButton (628,638 58x18) desc="audio plug-in"
+    AXButton (628,612 58x18) desc="channel mode" val="Stereo"
+    AXButton (628,656 58x18) desc="mastering assistant"
+    AXButton (628,552 58x29) desc="EQ" val="off"
+    AXButton (628,539 58x9) desc="gain reduction meter" val="off"
+    AXButton (628,517 58x18) desc="setting"
+   AXLayoutItem (691,495 67x617) desc="Master"
+    AXTextField (691,1082 66x24) desc="name" val="Master"
+    AXButton (695,1059 28x18) desc="mute" val="off"
+    AXButton (725,1059 28x18) desc="dim" val="off"
+    AXSlider (714,877 20x180) desc="volume fader" val="173"
+     AXValueIndicator (713,910 22x46) desc="fader knob"
+    AXTextField (696,858 57x18) title="volume fader level, 0.0 dB" desc="volume fader level"
+    AXGroup (695,754 58x18) desc="Read, automation disabled"
+     AXCheckBox (695,754 20x18) desc="automation" val="0"
+     AXButton (715,754 38x18) desc="list"
+    AXPopUpButton (696,731 56x18) title="group" desc="group"
+AXMenuBar (0,0 1710x39)
+ AXMenuBarItem (10,0 34x39) title="Apple"
+  AXMenu (0,1112 0x0)
+ AXMenuBarItem (44,0 81x39) title="Logic Pro"
+  AXMenu (0,1112 0x0)
+ AXMenuBarItem (125,0 42x39) title="File"
+  AXMenu (0,1112 0x0)
+ AXMenuBarItem (167,0 44x39) title="Edit"
+  AXMenu (0,1112 0x0)
+ AXMenuBarItem (211,0 54x39) title="Track"
+  AXMenu (0,1112 0x0)
+ AXMenuBarItem (265,0 74x39) title="Navigate"
+  AXMenu (0,1112 0x0)
+ AXMenuBarItem (339,0 63x39) title="Record"
+  AXMenu (0,1112 0x0)
+ AXMenuBarItem (402,0 42x39) title="Mix"
+  AXMenu (0,1112 0x0)
+ AXMenuBarItem (444,0 50x39) title="View"
+  AXMenu (0,1112 0x0)
+ AXMenuBarItem (494,0 69x39) title="Window"
+  AXMenu (0,1112 0x0)
+ AXMenuBarItem (563,0 26x39) title="1"
+  AXMenu (0,1112 0x0)
+ AXMenuBarItem (589,0 48x39) title="Help"
+  AXMenu (0,1112 0x0)

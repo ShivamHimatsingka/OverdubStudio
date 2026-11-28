@@ -1,0 +1,553 @@
+	Apple	>	
+/Apple	About This Mac		
+/Apple	System Information		
+/Apple	---
+/Apple	System Settings…		
+/Apple	App Store		
+/Apple	---
+/Apple	Force Quit…		⎋
+/Apple	Force Quit Logic Pro		⎋
+/Apple	---
+/Apple	Sleep		
+/Apple	Restart…		
+/Apple	Restart		
+/Apple	Shut Down…		
+/Apple	Shut Down		
+/Apple	---
+/Apple	Lock Screen		Q
+/Apple	Log Out Shivam Himatsingka…		Q
+/Apple	Log Out Shivam Himatsingka		Q
+/Apple	---
+	Logic Pro	>	
+/Logic Pro	About Logic Pro		
+/Logic Pro	Learn About Apple Creator Studio…		
+/Logic Pro	Learn About Logic Remote…		
+/Logic Pro	---
+/Logic Pro	Settings	>	
+/Logic Pro/Settings	General…		
+/Logic Pro/Settings	Audio…		
+/Logic Pro/Settings	Recording…		
+/Logic Pro/Settings	MIDI…		
+/Logic Pro/Settings	Score…		
+/Logic Pro/Settings	Movie…		
+/Logic Pro/Settings	Automation…		A
+/Logic Pro/Settings	Control Surfaces…		
+/Logic Pro/Settings	View…		
+/Logic Pro/Settings	My Info…		
+/Logic Pro/Settings	---
+/Logic Pro/Settings	Reset All Settings Except Key Command Assignments…		
+/Logic Pro/Settings	---
+/Logic Pro/Settings	Plug-in Manager…		
+/Logic Pro/Settings	Chord Grid Library…		
+/Logic Pro	Control Surfaces	>	
+/Logic Pro/Control Surfaces	Learn Assignment for “no destination parameter”		L
+/Logic Pro/Control Surfaces	Controller Assignments…		K
+/Logic Pro/Control Surfaces	---
+/Logic Pro/Control Surfaces	Setup…		
+/Logic Pro/Control Surfaces	Settings…		
+/Logic Pro/Control Surfaces	---
+/Logic Pro/Control Surfaces	Rebuild Defaults		
+/Logic Pro/Control Surfaces	Bypass All Control Surfaces		
+/Logic Pro	Key Commands	>	
+/Logic Pro/Key Commands	Presets	>	
+/Logic Pro/Key Commands/Presets	Simplified Chinese		
+/Logic Pro/Key Commands/Presets	Spanish		
+/Logic Pro/Key Commands/Presets	• Pro Tools		
+/Logic Pro/Key Commands/Presets	German		
+/Logic Pro/Key Commands/Presets	French		
+/Logic Pro/Key Commands/Presets	Japanese		
+/Logic Pro/Key Commands/Presets	U.S.		
+/Logic Pro/Key Commands/Presets	Swedish		
+/Logic Pro/Key Commands/Presets	Italian		
+/Logic Pro/Key Commands/Presets	---
+/Logic Pro/Key Commands	Edit Assignments…		K
+/Logic Pro	---
+/Logic Pro	Sound Library…		
+/Logic Pro	---
+/Logic Pro	Provide Logic Pro Feedback		
+/Logic Pro	---
+/Logic Pro	Services	>	
+/Logic Pro/Services	Activity Monitor		
+/Logic Pro/Services	Allocations & Leaks		
+/Logic Pro/Services	File Activity		
+/Logic Pro/Services	System Trace		
+/Logic Pro/Services	Time Profile Active Application		
+/Logic Pro/Services	Time Profile App Under Mouse		
+/Logic Pro/Services	Time Profile Entire System		
+/Logic Pro/Services	Toggle Instruments Recording		
+/Logic Pro/Services	Services Settings…		
+/Logic Pro	---
+/Logic Pro	Hide Logic Pro		H
+/Logic Pro	Hide Others		H
+/Logic Pro	Show All		
+/Logic Pro	---
+/Logic Pro	Quit Logic Pro		Q
+	File	>	
+/File	New		N
+/File	New from Template…		N
+/File	Open…		O
+/File	---
+/File	Close		W
+/File	Close Project		W
+/File	Save		S
+/File	Save As…		S
+/File	Save A Copy As…		
+/File	Save as Template…		
+/File	Revert to	>	
+/File	---
+/File	Project Alternatives	>	
+/File/Project Alternatives	New Alternative…		
+/File/Project Alternatives	Edit Alternatives…		
+/File/Project Alternatives	Export Alternative as Project…		
+/File/Project Alternatives	---
+/File	Project Management	>	
+/File/Project Management	Clean Up…		
+/File/Project Management	Consolidate…		
+/File/Project Management	Rename…		
+/File/Project Management	Show in Finder…		
+/File	Project Settings	>	
+/File/Project Settings	General…		
+/File/Project Settings	Audio…		
+/File/Project Settings	Recording…		
+/File/Project Settings	Smart Tempo…		
+/File/Project Settings	MIDI…		
+/File/Project Settings	Score…		
+/File/Project Settings	Movie…		
+/File/Project Settings	Synchronization…		
+/File/Project Settings	Metronome…		
+/File/Project Settings	Tuning…		
+/File/Project Settings	Assets…		
+/File/Project Settings	---
+/File/Project Settings	Import Project Settings…		
+/File	---
+/File	Page Setup…		
+/File	Print		P
+/File	---
+/File	Movie	>	
+/File/Movie	---
+/File/Movie	Open Movie…		O
+/File/Movie	Remove Movie		
+/File/Movie	---
+/File/Movie	Show in Finder		
+/File/Movie	Move Movie Files out of Project…		
+/File/Movie	---
+/File/Movie	Import Audio from Movie		
+/File/Movie	Export Audio to Movie…		
+/File	---
+/File	Import	>	
+/File/Import	Logic Projects…		
+/File/Import	Live Loops Grid…		
+/File/Import	Audio File…		I
+/File/Import	MIDI File…		
+/File/Import	MusicXML…		
+/File/Import	---
+/File/Import	Final Cut Pro XML…		
+/File/Import	AAF…		
+/File/Import	Create Project from ADM BWF…		
+/File/Import	Other…		I
+/File	Export	>	
+/File/Export	Add to Browser…		O
+/File/Export	Regions as Audio Files…		
+/File/Export	Audio Files As…		
+/File/Export	---
+/File/Export	Selection as Audio File…		
+/File/Export	Selection as MIDI File…		E
+/File/Export	Selected Track(s) as MainStage Patch…		
+/File/Export	Selected Track(s) as MainStage Set…		
+/File/Export	---
+/File/Export	Tracks as Audio Files…		E
+/File/Export	All Tracks as Audio Files…		E
+/File/Export	All MIDI Tracks as MIDI File…		
+/File/Export	---
+/File/Export	Project as AAF File…		
+/File/Export	Project to Final Cut Pro XML…		
+/File/Export	Project as Spatial Audio…		
+/File/Export	Score as MusicXML…		
+/File	Bounce	>	
+/File/Bounce	Regions in Place…		B
+/File/Bounce	Tracks in Place…		B
+/File/Bounce	And Replace All Tracks…		
+/File/Bounce	---
+/File/Bounce	Project or Section…		B
+/File	Share	>	
+/File/Share	Song to iTunes…		
+/File/Share	Song to Voice Memos…		
+/File/Share	---
+/File/Share	AirDrop…		
+/File/Share	Mail…		
+/File/Share	---
+/File/Share	Project to GarageBand for iOS…		
+	Edit	>	
+/Edit	Undo		Z
+/Edit	Redo		Z
+/Edit	Undo History…		Z
+/Edit	Delete Undo History		
+/Edit	---
+/Edit	Cut		X
+/Edit	Copy		C
+/Edit	Paste		V
+/Edit	Delete		
+/Edit	---
+/Edit	Select All		A
+	Track	>	
+/Track	New Tracks…		N
+/Track	New Audio Track		A
+/Track	New Software Instrument Track		S
+/Track	New Session Player SI Track…		P
+/Track	New External MIDI Track		X
+/Track	Other	>	
+/Track/Other	New Track With Duplicate Settings		D
+/Track/Other	New Track With Duplicate Settings and Content		D
+/Track/Other	New Track With Next Channel		
+/Track/Other	New Track With Same Channel		
+/Track/Other	---
+/Track/Other	New Track For Overlapped Regions		
+/Track/Other	New Track For Selected Regions		
+/Track	Rename Track		
+/Track	---
+/Track	Delete Track		
+/Track	Delete Unused Tracks		
+/Track	---
+/Track	Create Track Stack…		D
+/Track	Flatten Stack		U
+/Track	Convert Folder Stack to Summing Stack		
+/Track	---
+/Track	Global Tracks	>	
+/Track/Global Tracks	Show Global Tracks		G
+/Track/Global Tracks	Configure Global Tracks…		G
+/Track/Global Tracks	Show Single Global Track		G
+/Track/Global Tracks	---
+/Track/Global Tracks	Show Arrangement Track		A
+/Track/Global Tracks	Show Marker Track		K
+/Track/Global Tracks	Show Movie Track		O
+/Track/Global Tracks	Show Signature Track		
+/Track/Global Tracks	Show Chord Track		C
+/Track/Global Tracks	Show Tempo Track		T
+/Track/Global Tracks	Show Beat Mapping Track		B
+/Track	Show Track Alternatives		
+/Track	Show Master Track		M
+/Track	---
+/Track	Replace or Double Drum Track…		D
+/Track	Convert Regions to New Sampler Track…		E
+/Track	---
+/Track	Search and Select Track…		T
+/Track	Hide/Show Selected Tracks		H
+/Track	Hide/Show Unselected Tracks		
+/Track	Unhide All Tracks		H
+/Track	Toggle Hide View		H
+/Track	---
+/Track	Sort Tracks by	>	
+/Track/Sort Tracks by	MIDI Channel		
+/Track/Sort Tracks by	Audio Channel		
+/Track/Sort Tracks by	Output Channel		
+/Track/Sort Tracks by	Instrument Name		
+/Track/Sort Tracks by	Track Name		
+/Track/Sort Tracks by	Used, Unused		
+/Track/Sort Tracks by	Creation Date		
+/Track	Assign Track Color…		
+/Track	Assign Track Icon…		
+/Track	Configure Track Header…		T
+	Navigate	>	
+/Navigate	Go To	>	
+/Navigate/Go To	Position…		/
+/Navigate/Go To	---
+/Navigate/Go To	Left Locator		,
+/Navigate/Go To	Right Locator		.
+/Navigate/Go To	---
+/Navigate/Go To	Selection Start		
+/Navigate/Go To	Selection End		
+/Navigate/Go To	---
+/Navigate/Go To	Next Marker		
+/Navigate/Go To	Previous Marker		
+/Navigate/Go To	Marker Number…		/
+/Navigate	---
+/Navigate	Scroll to Selection		`
+/Navigate	Set Locators by Selection and Enable Cycle		U
+/Navigate	Set Rounded Locators by Selection and Enable Cycle		U
+/Navigate	---
+/Navigate	Move Locators Forward by Cycle Length		.
+/Navigate	Move Locators Backwards by Cycle Length		,
+/Navigate	---
+/Navigate	Create Marker		'
+/Navigate	Other	>	
+/Navigate/Other	Create Marker for Region/Marquee Selection		'
+/Navigate/Other	Create Without Rounding		'
+/Navigate/Other	---
+/Navigate/Other	Import Marker from Audio File		
+/Navigate/Other	Export Marker to Audio File		
+/Navigate/Other	Remove Marker from Audio File		
+/Navigate/Other	---
+/Navigate/Other	Create Movie Scene Cut Markers	>	
+/Navigate/Other/Create Movie Scene Cut Markers	Auto Range		
+/Navigate/Other/Create Movie Scene Cut Markers	---
+/Navigate/Other/Create Movie Scene Cut Markers	Marquee Selection		
+/Navigate/Other/Create Movie Scene Cut Markers	Cycle Area		
+/Navigate/Other/Create Movie Scene Cut Markers	Selected Regions		
+/Navigate/Other/Create Movie Scene Cut Markers	---
+/Navigate/Other/Create Movie Scene Cut Markers	Entire Movie		
+/Navigate/Other	Remove Movie Scene Cut Markers	>	
+/Navigate/Other/Remove Movie Scene Cut Markers	Auto Range		
+/Navigate/Other/Remove Movie Scene Cut Markers	---
+/Navigate/Other/Remove Movie Scene Cut Markers	Marquee Selection		
+/Navigate/Other/Remove Movie Scene Cut Markers	Cycle Area		
+/Navigate/Other/Remove Movie Scene Cut Markers	Selected Regions		
+/Navigate/Other/Remove Movie Scene Cut Markers	---
+/Navigate/Other/Remove Movie Scene Cut Markers	All Scene Markers		
+/Navigate	Rename Marker		'
+/Navigate	Delete Marker at Playhead Position		
+/Navigate	---
+/Navigate	Open Marker List		
+/Navigate	Open Marker Text		
+/Navigate	---
+/Navigate	Play Button Options	>	
+/Navigate/Play Button Options	Play from Marquee Selection		
+/Navigate/Play Button Options	Play from Cycle Start		
+/Navigate/Play Button Options	Play From Selected Region		
+/Navigate/Play Button Options	Play From Last Locate Position		
+/Navigate	Stop Button Options	>	
+/Navigate/Stop Button Options	Stop		
+/Navigate/Stop Button Options	Stop and Go to Left Locator		
+/Navigate/Stop Button Options	Stop and Go to Last Locate Position		
+/Navigate/Stop Button Options	---
+/Navigate/Stop Button Options	Jump between Marquee- and Project Start if stopped		
+/Navigate/Stop Button Options	Jump between Cycle- and Project Start if stopped		
+/Navigate/Stop Button Options	Jump between Selected Region- and Project Start if stopped		
+/Navigate/Stop Button Options	Jump between Last Locate Position and Project Start if stopped		
+/Navigate	---
+/Navigate	Auto Set Locators	>	
+/Navigate/Auto Set Locators	By Marquee Selection		
+/Navigate/Auto Set Locators	By Region Selection		
+/Navigate/Auto Set Locators	By Marker/Chord Selection		
+/Navigate/Auto Set Locators	By Note Selection		
+/Navigate/Auto Set Locators	---
+/Navigate/Auto Set Locators	Enable Auto Set Locators		
+	Record	>	
+/Record	Count-in	>	
+/Record/Count-in	None		
+/Record/Count-in	1 Bar		
+/Record/Count-in	2 Bars		
+/Record/Count-in	3 Bars		
+/Record/Count-in	4 Bars		
+/Record/Count-in	5 Bars		
+/Record/Count-in	6 Bars		
+/Record/Count-in	---
+/Record/Count-in	1/4		
+/Record/Count-in	2/4		
+/Record/Count-in	3/4		
+/Record/Count-in	4/4		
+/Record/Count-in	5/4		
+/Record/Count-in	6/4		
+/Record/Count-in	7/4		
+/Record/Count-in	8/4		
+/Record/Count-in	9/4		
+/Record	Metronome Settings…		
+/Record	---
+/Record	Use Musical Grid		
+/Record	Allow Quick Punch-In		
+/Record	Auto Input Monitoring		
+/Record	Low Latency Monitoring Mode		
+/Record	---
+/Record	Record Button Options	>	
+/Record/Record Button Options	Record		
+/Record/Record Button Options	Record / Record Toggle		
+/Record/Record Button Options	Record / Record Repeat		
+/Record	Overlapping MIDI Recordings	>	
+/Record/Overlapping MIDI Recordings	Cycle Off		
+/Record/Overlapping MIDI Recordings	Create Take Folder		
+/Record/Overlapping MIDI Recordings	Merge		
+/Record/Overlapping MIDI Recordings	Overlap		
+/Record/Overlapping MIDI Recordings	Overlap/Merge Selected Regions		
+/Record/Overlapping MIDI Recordings	Create Track		
+/Record/Overlapping MIDI Recordings	Create Track Alternative		
+/Record/Overlapping MIDI Recordings	---
+/Record/Overlapping MIDI Recordings	Cycle On		
+/Record/Overlapping MIDI Recordings	Create Take Folder		
+/Record/Overlapping MIDI Recordings	Merge		
+/Record/Overlapping MIDI Recordings	Merge Current Recording Only		
+/Record/Overlapping MIDI Recordings	Create Tracks		
+/Record/Overlapping MIDI Recordings	Create Tracks and Mute		
+/Record/Overlapping MIDI Recordings	Create Track Alternatives		
+/Record/Overlapping MIDI Recordings	---
+/Record/Overlapping MIDI Recordings	Replace		
+/Record/Overlapping MIDI Recordings	Region Erase		
+/Record/Overlapping MIDI Recordings	Region Punch		
+/Record/Overlapping MIDI Recordings	Content Erase		
+/Record/Overlapping MIDI Recordings	Content Punch		
+/Record	Overlapping Audio Recordings	>	
+/Record/Overlapping Audio Recordings	Cycle Off		
+/Record/Overlapping Audio Recordings	Create Take Folder		
+/Record/Overlapping Audio Recordings	Create New Track		
+/Record/Overlapping Audio Recordings	Create Track Alternative		
+/Record/Overlapping Audio Recordings	---
+/Record/Overlapping Audio Recordings	Cycle On		
+/Record/Overlapping Audio Recordings	Create Take Folder		
+/Record/Overlapping Audio Recordings	Create Tracks And Mute		
+/Record/Overlapping Audio Recordings	Create Track Alternatives		
+/Record	Recording Settings…		
+	Mix	>	
+/Mix	Show Automation		A
+/Mix	Create Track Automation	>	
+/Mix/Create Track Automation	Create 1 Automation Point at Region Borders		1
+/Mix/Create Track Automation	Create 2 Automation Points at Region Borders		2
+/Mix/Create Track Automation	---
+/Mix/Create Track Automation	Create 1 Automation Point each for Volume, Pan, Sends		
+/Mix/Create Track Automation	Create 2 Automation Points each for Volume, Pan, Sends		
+/Mix/Create Track Automation	Create 1 Automation Point for Visible Parameter		
+/Mix/Create Track Automation	Create 2 Automation Points for Visible Parameter		
+/Mix/Create Track Automation	---
+/Mix/Create Track Automation	Create Volume Fade-Out on Main Output		
+/Mix	Convert Automation	>	
+/Mix/Convert Automation	Convert Visible Track Automation to Region Automation		
+/Mix/Convert Automation	Convert Visible Region Automation to Track Automation		
+/Mix/Convert Automation	---
+/Mix/Convert Automation	Convert All Track Automation to Region Automation		
+/Mix/Convert Automation	Convert All Region Automation to Track Automation		
+/Mix	Delete Automation	>	
+/Mix/Delete Automation	Delete Visible Automation on Selected Tracks		
+/Mix/Delete Automation	Delete All Automation on Selected Tracks		
+/Mix/Delete Automation	Delete Orphaned Automation on Selected Tracks		
+/Mix/Delete Automation	Delete Redundant Automation Points		
+/Mix/Delete Automation	Delete All Track Automation		
+/Mix	---
+/Mix	Move Track Automation with Regions	>	
+/Mix/Move Track Automation with Regions	Never		
+/Mix/Move Track Automation with Regions	Always		
+/Mix/Move Track Automation with Regions	Ask		
+/Mix	Enable Automation Quick Access		A
+/Mix	Autoselect Automation Parameter in Read Mode		
+/Mix	Automation Settings…		
+/Mix	---
+/Mix	Group Settings		G
+/Mix	Groups Active		G
+/Mix	Create Group		G
+/Mix	I/O Labels…		
+/Mix	I/O Assignments…		
+/Mix	Pre-Fader Metering		
+/Mix	---
+/Mix	Search and Add Plug-in…		P
+/Mix	Mastering Assistant…		
+/Mix	---
+/Mix	Dolby Atmos…		
+/Mix	---
+/Mix	Open EuControl Settings		
+	View	>	
+/View	Show Browser		B
+/View	Show Inspector		I
+/View	---
+/View	Show Mixer		X
+/View	Show Smart Controls		Y
+/View	Show Editor		E
+/View	---
+/View	Show List Editors		D
+/View	Show Note Pads		P
+/View	Show Project Files		O
+/View	---
+/View	Show Control Bar		
+/View	Customize Control Bar and Display…		
+/View	---
+/View	Show Toolbar		T
+/View	Customize Toolbar…		
+/View	---
+/View	Show Movie Window		
+/View	Show Colors		C
+/View	---
+/View	Enter Full Screen		F
+	Window	>	
+/Window	Minimize		M
+/Window	Minimize All		M
+/Window	Zoom		M
+/Window	Zoom All		M
+/Window	Fill		F
+/Window	Center		C
+/Window	---
+/Window	Move & Resize	>	
+/Window/Move & Resize	Halves		
+/Window/Move & Resize	Left		
+/Window/Move & Resize	Right		
+/Window/Move & Resize	Top		
+/Window/Move & Resize	Bottom		
+/Window/Move & Resize	---
+/Window/Move & Resize	Quarters		
+/Window/Move & Resize	Top Left		
+/Window/Move & Resize	Top Right		
+/Window/Move & Resize	Bottom Left		
+/Window/Move & Resize	Bottom Right		
+/Window/Move & Resize	---
+/Window/Move & Resize	Arrange		
+/Window/Move & Resize	Left & Right		
+/Window/Move & Resize	Left & Quarters		
+/Window/Move & Resize	Right & Left		
+/Window/Move & Resize	Right & Quarters		
+/Window/Move & Resize	Top & Bottom		
+/Window/Move & Resize	Top & Quarters		
+/Window/Move & Resize	Bottom & Top		
+/Window/Move & Resize	Bottom & Quarters		
+/Window/Move & Resize	Quarters		
+/Window/Move & Resize	---
+/Window/Move & Resize	Return to Previous Size		R
+/Window	Full Screen Tile		
+/Window	---
+/Window	Remove Window from Set		
+/Window	Cycle Through Windows		`
+/Window	---
+/Window	Bring All to Front		
+/Window	Arrange in Front		
+/Window	---
+/Window	Open Main Window		1
+/Window	Open Mixer		2
+/Window	---
+/Window	Open Smart Controls		
+/Window	Open Piano Roll		4
+/Window	Open Score Editor		5
+/Window	Open Step Sequencer		3
+/Window	Open Step Editor		
+/Window	Open Audio Track Editor		
+/Window	Open Audio File Editor		6
+/Window	Open Smart Tempo Editor		
+/Window	---
+/Window	Open Event List		7
+/Window	Open Signature List		
+/Window	Open Project Audio		8
+/Window	---
+/Window	Open MIDI Transform		9
+/Window	---
+/Window	Open Transport Float		
+/Window	Event Float		E
+/Window	Region Inspector Float		R
+/Window	---
+/Window	Play Surface		K
+/Window	Musical Typing		
+/Window	Step Input Keyboard		K
+/Window	---
+/Window	All Plug-in Windows		V
+/Window	---
+/Window	Sample - Tracks		
+	1	>	
+/1	Screenset 1 (Tracks)		1
+/1	---
+/1	Duplicate…		
+/1	Rename…		
+/1	---
+/1	Delete		
+/1	---
+/1	Lock		
+/1	Revert to Saved		
+	Help	>	
+/Help	Quick Help		/
+/Help	Quick Help appears as	>	
+/Help/Quick Help appears as	Inspector Pane		
+/Help/Quick Help appears as	Floating Window		
+/Help/Quick Help appears as	Bubbles at Pointer Location		
+/Help	---
+/Help	Logic Pro Help		
+/Help	Logic Pro Instruments		
+/Help	Logic Pro Effects		
+/Help	Logic Pro Control Surfaces Support		
+/Help	---
+/Help	What’s New in Logic Pro		
+/Help	Release Notes		
+/Help	---
+/Help	Logic Pro Support		
+/Help	Logic Pro on the Web		
+/Help	Logic Pro Discussions		
+/Help	Create Support Profile…		

@@ -1,0 +1,207 @@
+AXWindow [0,39 1710x1073] Untitled 6 - Tracks
+  AXToolbar [0,71 1710x44] Control Bar
+    AXGroup [4,71 45x44] 
+      AXCheckBox [9,70 42x38] 
+    AXGroup [49,71 41x44] 
+      AXCheckBox [48,70 42x38] 
+    AXGroup [90,71 41x44] 
+      AXCheckBox [89,70 42x38] 
+    AXGroup [131,71 45x44] 
+      AXCheckBox [129,70 42x38] 
+    AXGroup [184,71 45x44] 
+      AXCheckBox [189,70 42x38] 
+    AXGroup [229,71 41x44] 
+      AXCheckBox [228,70 42x38] 
+    AXGroup [270,71 45x44] 
+      AXCheckBox [268,70 42x38] 
+    AXButton [457,71 45x44] Stop   0
+    AXGroup [502,71 41x44] 
+      AXCheckBox [501,70 42x38] 
+    AXGroup [543,71 41x44] 
+      AXCheckBox [542,70 42x38] 
+    AXGroup [584,71 41x44] 
+      AXCheckBox [583,70 42x38] 
+    AXButton [625,71 41x44] Flashback Capture
+    AXGroup [666,71 45x44] 
+      AXCheckBox [664,70 42x38] 
+    AXGroup [719,71 272x44] 
+      AXGroup [723,65 264x48] Transport Display
+        AXPopUpButton [971,65 16x48] Beats & Project
+        AXGroup [723,64 120x50] Playhead Position
+          AXSlider [739,72 55x27] bar
+          AXSlider [806,72 19x27] beat
+        AXSlider [842,67 65x23] Tempo
+        AXPopUpButton [843,86 63x27] 
+        AXPopUpButton [907,71 63x23] Time Signature
+        AXPopUpButton [907,91 63x23] Key Signature
+    AXGroup [999,71 45x44] 
+      AXCheckBox [1004,70 42x38] 
+    AXGroup [1044,71 41x44] 
+      AXCheckBox [1043,70 42x38] 
+    AXGroup [1085,71 45x44] 
+      AXCheckBox [1083,70 42x38] 
+    AXGroup [1138,71 45x44] 
+      AXCheckBox [1143,70 42x38] 
+    AXGroup [1183,71 45x44] 
+      AXCheckBox [1181,70 42x38] 
+    AXGroup [1575,71 45x44] 
+      AXCheckBox [1580,70 42x38] 
+    AXGroup [1620,71 41x44] 
+      AXCheckBox [1619,70 42x38] 
+    AXGroup [1661,71 45x44] 
+      AXCheckBox [1659,70 42x38] 
+  AXButton [8,47 16x16] 
+  AXButton [54,47 16x16] 
+    AXGroup [55,48 14x14] 
+      AXGroup [55,48 14x14] 
+  AXButton [31,47 16x16] 
+  AXImage [81,45 18x18] Untitled 6
+  AXStaticText [100,47 124x16] Untitled 6 - Tracks
+  AXGroup [0,1112 0x0] Control Bar
+    AXButton [0,1112 0x0] 
+    AXCheckBox [0,1112 0x0] Browser
+    AXCheckBox [0,1112 0x0] Inspector
+    AXCheckBox [0,1112 0x0] Quick Help
+    AXCheckBox [0,1112 0x0] Toolbar
+    AXCheckBox [0,1112 0x0] Smart Controls
+    AXCheckBox [0,1112 0x0] Mixer
+    AXCheckBox [0,1112 0x0] Editors
+    AXCheckBox [0,1112 0x0] List Editors
+    AXCheckBox [0,1112 0x0] Note Pads
+    AXCheckBox [0,1112 0x0] Project Files
+  AXGroup [0,126 235x986] Inspector
+    AXList [0,126 235x985] 
+      AXGroup [0,126 235x207] 
+        AXGroup [0,126 235x207] 
+          AXStaticText [12,138 104x16] Region Defaults:
+          AXStaticText [120,138 35x16] Audio
+          AXButton [193,130 42x32] Region Defaults
+          AXButton [15,173 205x18] General
+          AXButton [15,206 205x18] Quantize
+          AXGroup [15,229 205x29] 
+            AXStaticText [15,237 47x14] Quantize
+            AXButton [197,237 23x14] Quantize, Off
+          AXUnknown [15,259 205x29] Q-Swing, 50 %
+          AXButton [15,296 205x18] Fades
+      AXGroup [0,334 235x40] 
+        AXGroup [0,334 235x40] 
+          AXStaticText [12,346 39x16] Track:
+          AXStaticText [55,346 137x16] Audio 1
+          AXButton [193,338 42x32] Track
+      AXGroup [0,375 235x736] 
+        AXLayoutArea [0,375 235x736] Mixer
+          AXLayoutItem [0,125 118x986] Audio 1
+            AXTextField [0,1087 117x24] name
+            AXButton [22,1059 36x22] mute
+            AXButton [58,1059 36x22] solo
+            AXButton [58,1037 18x22] record
+            AXButton [76,1037 18x22] monitoring
+            AXSlider [31,872 20x180] volume fader
+              AXValueIndicator [30,905 22x46] fader knob
+            AXTextField [23,848 34x20] volume fader level, 0.0 dB
+            AXButton [59,848 34x20] peak level meter
+            AXSlider [40,805 36x36] pan
+              AXStaticText [40,805 36x36] knob readout
+            AXGroup [22,775 72x22] Read, automation enabled
+              AXCheckBox [22,775 20x22] automation
+              AXButton [42,775 52x22] list
+            AXPopUpButton [23,750 70x20] group, Group
+            AXButton [22,723 72x22] Stereo Out
+            AXButton [22,696 54x22] send button
+            AXButton [22,645 72x22] audio plug-in
+            AXButton [22,617 22x22] channel mode
+            AXButton [44,617 50x22] Input 1
+            AXButton [23,575 70x29] EQ
+            AXButton [23,563 70x8] gain reduction meter
+            AXButton [22,534 72x22] setting
+            AXSlider [23,506 52x20] input gain
+            AXButton [0,534 22x22] library indicator, (null)
+          AXLayoutItem [118,125 118x986] Stereo Out
+            AXTextField [118,1087 117x24] name
+            AXButton [140,1059 36x22] mute
+            AXButton [176,1037 36x22] bounce
+            AXSlider [149,872 20x180] volume fader
+              AXValueIndicator [148,905 22x46] fader knob
+            AXTextField [141,848 34x20] volume fader level, 0.0 dB
+            AXButton [177,848 34x20] peak level meter
+            AXSlider [158,805 36x36] pan
+              AXStaticText [158,805 36x36] knob readout
+            AXGroup [140,775 72x22] Read, automation enabled
+              AXCheckBox [140,775 20x22] automation
+              AXButton [160,775 52x22] list
+            AXPopUpButton [141,750 70x20] group, Group
+            AXButton [140,645 72x22] audio plug-in
+            AXButton [140,617 72x22] channel mode
+            AXButton [140,667 72x22] mastering assistant
+            AXButton [141,575 70x29] EQ
+            AXButton [141,563 70x8] gain reduction meter
+            AXButton [140,534 72x22] setting
+            AXButton [118,534 22x22] library indicator, (null)
+  AXGroup [237,126 1473x986] Tracks
+    AXGroup [237,126 1473x40] Tracks
+      AXButton [246,133 37x26] 
+      AXGroup [289,133 217x26] 
+        AXMenuButton [290,134 57x24] Edit
+        AXMenuButton [348,134 93x24] Functions
+        AXMenuButton [442,134 63x24] View
+      AXGroup [512,133 65x26] 
+        AXCheckBox [513,134 31x24] 
+        AXCheckBox [545,134 31x24] 
+      AXGroup [583,133 65x26] 
+        AXCheckBox [584,134 31x24] 
+        AXCheckBox [616,134 31x24] 
+      AXCheckBox [654,133 37x26] 
+      AXGroup [930,133 87x26] 
+        AXMenuButton [931,134 42x24] Left Click Tool, Pointer Tool
+        AXMenuButton [974,134 42x24] Command-Click Tool, Marquee Tool
+      AXCheckBox [1108,133 33x26] 
+      AXPopUpButton [1141,133 134x26] Snap type
+      AXStaticText [1283,137 35x26] Drag:
+      AXPopUpButton [1319,133 109x26] Drag Mode
+      AXCheckBox [1434,133 37x26] 
+      AXGroup [1477,133 65x26] 
+        AXCheckBox [1478,134 31x24] 
+        AXCheckBox [1510,134 31x24] 
+      AXSlider [1569,132 50x27] Vertical Zoom
+        AXValueIndicator [1582,139 16x12] 
+      AXSlider [1644,132 51x27] Horizontal Zoom
+        AXValueIndicator [1651,139 16x12] 
+    AXGroup [237,166 1473x946] Tracks
+      AXSplitGroup [237,166 1473x946] 
+        AXSplitGroup [237,166 1473x41] 
+          AXGroup [237,166 325x41] Tracks legend
+            AXButton [246,173 35x28] Add Tracks   ⌥⌘N
+            AXButton [289,173 35x28] New Track with Duplicate Settings   ⌘D
+            AXCheckBox [518,173 35x28] Show/Hide Global Tracks   G
+          AXScrollArea [562,166 1148x41] 
+            AXLayoutArea [562,166 1148x41] Tracks time ruler
+              AXLayoutItem [571,166 193x22] cycle region
+              AXValueIndicator [561,166 10x22] Start Marker
+              AXValueIndicator [6715,166 10x22] End Marker
+              AXValueIndicator [566,188 10x20] Playhead thumb
+        AXSplitGroup [237,207 1473x905] 
+          AXScrollArea [237,207 325x905] 
+            AXGroup [237,207 325x905] Tracks header
+              AXLayoutItem [237,207 325x65] Track 1 “Audio 1”
+                AXRadioButton [242,207 20x65] Has Focus
+                AXSplitter [237,266 325x6] Individual Track Zoom
+                AXCheckBox [313,238 22x23] Mute
+                AXCheckBox [335,238 21x23] Solo
+                AXCheckBox [360,238 22x23] Record Enable
+                AXCheckBox [382,238 21x23] Input Monitoring
+                AXSlider [526,236 25x25] 
+                  AXValueIndicator [532,221 33x33] 0 Pan
+                AXSlider [408,239 111x20] Volume
+                  AXValueIndicator [475,239 20x20] Volume
+                AXTextField [310,214 238x18] Audio 1
+          AXScrollArea [562,207 1148x905] 
+            AXGroup [562,207 6162x905] Tracks contents
+              AXLayoutArea [562,207 281474976710656x65] Track 1 “Audio 1”
+              AXLayoutArea [562,272 1148x840] 
+            AXScrollBar [561,1094 1150x19] 
+              AXValueIndicator [565,1103 212x6] 
+              AXButton [562,1095 0x0] 
+              AXButton [562,1095 0x0] 
+              AXButton [778,1103 929x6] 
+              AXButton [565,1103 0x6] 
+            AXScrollBar [1692,206 19x907] 

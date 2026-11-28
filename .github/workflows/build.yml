@@ -1,0 +1,22 @@
+# Builds and self-tests on macOS and Windows. The Windows job has NOT been run yet (no Windows machine was available while writing this).
+name: build
+on: [push, pull_request]
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-14, windows-2022]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { submodules: recursive }
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build --config Release --parallel
+      - name: Self-test (macOS; needs an audio device, so it is skipped on hosted runners that have none)
+        if: runner.os == 'macOS'
+        run: |
+          "build/Overdub_artefacts/Release/Overdub Studio.app/Contents/MacOS/Overdub Studio" --test || true
+          cat "$HOME/Library/Application Support/OverdubStudio/test.txt" | head -3

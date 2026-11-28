@@ -1,0 +1,561 @@
+## Apple
+  About This Mac
+  System Information
+  --- (disabled)
+  System Settings…
+  App Store
+  --- (disabled)
+  Force Quit… [2:⎋]
+  Force Quit Logic Pro [3:⎋]
+  --- (disabled)
+  Sleep
+  Restart…
+  Restart
+  Shut Down…
+  Shut Down
+  --- (disabled)
+  Lock Screen [4:Q]
+  Log Out Shivam Himatsingka… [1:Q]
+  Log Out Shivam Himatsingka [3:Q]
+  --- (disabled)
+## Logic Pro
+  About Logic Pro
+  Learn About Apple Creator Studio…
+  Learn About Logic Remote…
+  --- (disabled)
+  Manage Subscriptions
+  --- (disabled)
+  Settings
+      General…
+      Audio…
+      Recording…
+      MIDI…
+      Score…
+      Movie…
+      Automation… [10:A]
+      Control Surfaces…
+      View…
+      My Info…
+      --- (disabled)
+      Reset All Settings Except Key Command Assignments…
+      --- (disabled)
+      Plug-in Manager…
+      Chord Grid Library…
+  Control Surfaces
+      --- [0:L]
+      Controller Assignments… [11:K]
+      --- (disabled)
+      Setup…
+      Settings…
+      --- (disabled)
+      Rebuild Defaults
+      Bypass All Control Surfaces
+  Key Commands
+      --- (disabled)
+  --- (disabled)
+  Sound Library…
+  --- (disabled)
+  Provide Logic Pro Feedback
+  Privacy & Analytics
+  --- (disabled)
+  Services
+      Activity Monitor
+      Allocations & Leaks
+      File Activity
+      System Trace
+      Time Profile Active Application
+      Time Profile App Under Mouse
+      Time Profile Entire System
+      Toggle Instruments Recording
+      Services Settings…
+  --- (disabled)
+  Hide Logic Pro [0:H]
+  Hide Others [2:H]
+  Show All (disabled)
+  --- (disabled)
+  Quit Logic Pro [0:Q]
+## File
+  New [1:N]
+  New from Template… [0:N]
+  Open… [0:O]
+  --- (disabled)
+  Close [0:W] (disabled)
+  Close Project [2:W]
+  Save [0:S] (disabled)
+  Save As… [1:S] (disabled)
+  Save A Copy As… (disabled)
+  Save as Template…
+  Revert to
+      --- (disabled)
+  --- (disabled)
+  Project Alternatives
+      --- (disabled)
+  Project Management
+      Clean Up…
+      Consolidate…
+      Rename…
+      Show in Finder…
+  Project Settings
+      General…
+      Audio…
+      Recording…
+      Smart Tempo…
+      MIDI…
+      Score…
+      Movie…
+      Synchronization…
+      Metronome…
+      Tuning…
+      Assets…
+      --- (disabled)
+      Import Project Settings…
+  --- (disabled)
+  Page Setup… (disabled)
+  Print [0:P] (disabled)
+  --- (disabled)
+  Movie
+      --- (disabled)
+      Open Movie… [2:O]
+      Remove Movie (disabled)
+      --- (disabled)
+      Show in Finder (disabled)
+      Move Movie Files out of Project… (disabled)
+      --- (disabled)
+      Import Audio from Movie (disabled)
+      Export Audio to Movie… (disabled)
+  --- (disabled)
+  Import
+      Logic Projects…
+      Live Loops Grid…
+      Audio File… [1:I]
+      MIDI File…
+      MusicXML…
+      --- (disabled)
+      Final Cut Pro XML…
+      AAF…
+      Create Project from ADM BWF…
+      Other… [0:I]
+  Export
+      Region/Cell to Loop Library… [13:O] (disabled)
+      Regions as Audio Files… (disabled)
+      Audio Files As… (disabled)
+      --- (disabled)
+      Selection as Audio File… (disabled)
+      Selection as MIDI File… [2:E] (disabled)
+      --- (disabled)
+      Tracks as Audio Files… [0:E]
+      All Tracks as Audio Files… [1:E]
+      All MIDI Tracks as MIDI File… (disabled)
+      --- (disabled)
+      Project as AAF File…
+      Project to Final Cut Pro XML…
+      Project as Spatial Audio… (disabled)
+      Score as MusicXML… (disabled)
+  Bounce
+      Regions in Place… [12:B] (disabled)
+      Tracks in Place… [4:B]
+      And Replace All Tracks…
+      --- (disabled)
+      Project or Section… [0:B]
+  Share
+      Song to iTunes…
+      Song to Voice Memos…
+      --- (disabled)
+      AirDrop…
+      Mail…
+      --- (disabled)
+      Project to GarageBand for iOS…
+## Edit
+  Undo [0:Z]
+  Redo [1:Z] (disabled)
+  Undo History… [2:Z]
+  Delete Undo History
+  --- (disabled)
+  Cut [0:X] (disabled)
+  Copy [0:C] (disabled)
+  Paste [0:V] (disabled)
+  Delete (disabled)
+  --- (disabled)
+  Select All [0:A] (disabled)
+## Track
+  New Tracks… [2:N]
+  New Audio Track [2:A]
+  New Software Instrument Track [2:S]
+  New Session Player SI Track… [2:P]
+  New External MIDI Track [2:X]
+  Other
+      New Track With Duplicate Settings [0:D]
+      New Track With Duplicate Settings and Content [3:D]
+      New Track With Next Channel [12:]
+      New Track With Same Channel [13:]
+      --- (disabled)
+      New Track For Overlapped Regions (disabled)
+      New Track For Selected Regions (disabled)
+  Rename Track [9:] (disabled)
+  --- (disabled)
+  Delete Track [0:]
+  Delete Unused Tracks [1:]
+  --- (disabled)
+  Create Track Stack… [1:D] (disabled)
+  Flatten Stack [1:U] (disabled)
+  Convert Folder Stack to Summing Stack (disabled)
+  --- (disabled)
+  Global Tracks
+      Global Tracks [8:G] (disabled)
+      Configure Global Tracks… [10:G] (disabled)
+      Show Single Global Track [6:G] (disabled)
+      --- (disabled)
+      Arrangement Track [1:A] (disabled)
+      Arrangement Track [1:A] (disabled)
+      Marker Track [1:K] (disabled)
+      Marker Track [1:K] (disabled)
+      Movie Track [1:O] (disabled)
+      Movie Track [1:O] (disabled)
+      Signature Track (disabled)
+      Signature Track (disabled)
+      Chord Track [1:C] (disabled)
+      Chord Track [1:C] (disabled)
+      Transposition Track (disabled)
+      Transposition Track (disabled)
+      Tempo Track [1:T] (disabled)
+      Tempo Track [1:T] (disabled)
+      Beat Mapping Track [1:B] (disabled)
+      Beat Mapping Track [1:B] (disabled)
+  Track Alternatives (disabled)
+  Master Track [1:M]
+  --- (disabled)
+  Replace or Double Drum Track… [12:D] (disabled)
+  Convert Regions to New Sampler Track… [12:E] (disabled)
+  --- (disabled)
+  Search and Select Track… [4:T]
+  Hide/Show Selected Tracks [12:H] (disabled)
+  Hide/Show Unselected Tracks (disabled)
+  Unhide All Tracks [13:H] (disabled)
+  Toggle Hide View [8:H] (disabled)
+  --- (disabled)
+  Sort Tracks by
+      MIDI Channel (disabled)
+      Audio Channel (disabled)
+      Output Channel (disabled)
+      Instrument Name (disabled)
+      Track Name (disabled)
+      Used, Unused (disabled)
+      Creation Date (disabled)
+  Assign Track Color… (disabled)
+  Assign Track Icon… (disabled)
+  Configure Track Header… [10:T] (disabled)
+## Navigate
+  Go To
+      Position… [8:/]
+      --- (disabled)
+      Left Locator [13:,]
+      Right Locator [13:.]
+      --- (disabled)
+      Selection Start [12:] (disabled)
+      Selection End [12:] (disabled)
+      --- (disabled)
+      Next Marker (disabled)
+      Previous Marker (disabled)
+      Marker Number… [10:/]
+  --- (disabled)
+  Scroll to Selection [9:`]
+  Set Locators by Selection and Enable Cycle [0:U] (disabled)
+  Set Rounded Locators by Selection and Enable Cycle [8:U] (disabled)
+  --- (disabled)
+  Move Locators Forward by Cycle Length [1:.]
+  Move Locators Backwards by Cycle Length [1:,] (disabled)
+  --- (disabled)
+  Create Marker [10:']
+  Other
+      Create Marker for Region/Marquee Selection [11:'] (disabled)
+      Create Without Rounding [14:']
+      --- (disabled)
+      Import Marker from Audio File (disabled)
+      Export Marker to Audio File (disabled)
+      Remove Marker from Audio File (disabled)
+      --- (disabled)
+      Create Movie Scene Cut Markers
+          Auto Range (disabled)
+          --- (disabled)
+          Marquee Selection (disabled)
+          Cycle Area (disabled)
+          Selected Regions (disabled)
+          --- (disabled)
+          Entire Movie (disabled)
+      Remove Movie Scene Cut Markers
+          Auto Range (disabled)
+          --- (disabled)
+          Marquee Selection (disabled)
+          Cycle Area (disabled)
+          Selected Regions (disabled)
+          --- (disabled)
+          All Scene Markers (disabled)
+  Rename Marker [9:'] (disabled)
+  Delete Marker at Playhead Position [10:] (disabled)
+  --- (disabled)
+  Open Marker List
+  Open Marker Text
+  --- (disabled)
+  Play Button Options
+      Play from Marquee Selection
+      Play from Cycle Start
+      Play From Selected Region
+      Play From Last Locate Position
+  Stop Button Options
+      Stop
+      Stop and Go to Left Locator
+      Stop and Go to Last Locate Position
+      --- (disabled)
+      Jump between Marquee- and Project Start if stopped
+      Jump between Cycle- and Project Start if stopped
+      Jump between Selected Region- and Project Start if stopped
+      Jump between Last Locate Position and Project Start if stopped
+  --- (disabled)
+  Auto Set Locators
+      By Marquee Selection (disabled)
+      By Region Selection (disabled)
+      By Marker/Chord Selection (disabled)
+      By Note Selection (disabled)
+      --- (disabled)
+      Enable Auto Set Locators
+## Record
+  Count-in
+      None
+      1 Bar
+      2 Bars
+      3 Bars
+      4 Bars
+      5 Bars
+      6 Bars
+      --- (disabled)
+      1/4
+      2/4
+      3/4
+      4/4
+      5/4
+      6/4
+      7/4
+      8/4
+      9/4
+  Metronome Settings…
+  --- (disabled)
+  Use Musical Grid
+  Allow Quick Punch-In
+  Auto Input Monitoring
+  Low Latency Monitoring Mode
+  --- (disabled)
+  Record Button Options
+      Record
+      Record / Record Toggle
+      Record / Record Repeat
+  Overlapping MIDI Recordings
+      Cycle Off (disabled)
+      Create Take Folder
+      Merge
+      Overlap
+      Overlap/Merge Selected Regions
+      Create Track
+      Create Track Alternative
+      --- (disabled)
+      Cycle On (disabled)
+      Create Take Folder
+      Merge
+      Merge Current Recording Only
+      Create Tracks
+      Create Tracks and Mute
+      Create Track Alternatives
+      --- (disabled)
+      Replace (disabled)
+      Region Erase
+      Region Punch
+      Content Erase
+      Content Punch
+  Overlapping Audio Recordings
+      Cycle Off (disabled)
+      Create Take Folder
+      Create New Track
+      Create Track Alternative
+      --- (disabled)
+      Cycle On (disabled)
+      Create Take Folder
+      Create Tracks And Mute
+      Create Track Alternatives
+  Recording Settings…
+## Mix
+  Show Automation [8:A] (disabled)
+  Create Track Automation
+      Create 1 Automation Point at Region Borders [5:1]
+      Create 2 Automation Points at Region Borders [5:2]
+      --- (disabled)
+      Create 1 Automation Point each for Volume, Pan, Sends (disabled)
+      Create 2 Automation Points each for Volume, Pan, Sends (disabled)
+      Create 1 Automation Point for Visible Parameter (disabled)
+      Create 2 Automation Points for Visible Parameter (disabled)
+      --- (disabled)
+      Create Volume Fade-Out on Main Output (disabled)
+  Convert Automation
+      Convert Visible Track Automation to Region Automation [4:] (disabled)
+      Convert Visible Region Automation to Track Automation [4:] (disabled)
+      --- (disabled)
+      Convert All Track Automation to Region Automation [5:] (disabled)
+      Convert All Region Automation to Track Automation [5:] (disabled)
+  Delete Automation
+      Delete Visible Automation on Selected Tracks [4:]
+      Delete All Automation on Selected Tracks [5:]
+      Delete Orphaned Automation on Selected Tracks [13:]
+      Delete Redundant Automation Points [12:]
+      Delete All Track Automation
+  --- (disabled)
+  Move Track Automation with Regions
+      Never
+      Always
+      Ask
+  Enable Automation Quick Access [6:A]
+  Autoselect Automation Parameter in Read Mode
+  Automation Settings…
+  --- (disabled)
+  Group Settings [11:G]
+  Groups Active [9:G]
+  Create Group [4:G]
+  I/O Labels…
+  I/O Assignments…
+  Pre-Fader Metering
+  --- (disabled)
+  Search and Add Plug-in… [4:P]
+  Mastering Assistant…
+  --- (disabled)
+  Dolby Atmos…
+  --- (disabled)
+  Open EuControl Settings
+## View
+  Show Tab Bar (disabled)
+  Show All Tabs [1:\] (disabled)
+  --- (disabled)
+  Library [8:Y]
+  Inspector [8:I] (disabled)
+  --- (disabled)
+  Mixer [8:X]
+  Smart Controls [8:B]
+  Editor [8:E]
+  --- (disabled)
+  List Editors [8:D]
+  Note Pads [13:P]
+  Loop Browser [8:O]
+  Browsers [8:F]
+  --- (disabled)
+  Control Bar (disabled)
+  Customize Control Bar and Display… (disabled)
+  --- (disabled)
+  Toolbar [6:T] (disabled)
+  Customize Toolbar… (disabled)
+  --- (disabled)
+  Movie Window (disabled)
+  Colors [10:C]
+  --- (disabled)
+  Enter Full Screen [24:F] (disabled)
+## Window
+  Minimize [0:M] (disabled)
+  Minimize All [2:M]
+  Zoom [4:M] (disabled)
+  Zoom All [6:M]
+  Fill [28:F] (disabled)
+  Center [28:C] (disabled)
+  --- (disabled)
+  Move & Resize
+      Halves (disabled)
+      Left (disabled)
+      Right (disabled)
+      Top (disabled)
+      Bottom (disabled)
+      --- (disabled)
+      Quarters (disabled)
+      Top Left (disabled)
+      Top Right (disabled)
+      Bottom Left (disabled)
+      Bottom Right (disabled)
+      --- (disabled)
+      Arrange (disabled)
+      Left & Right (disabled)
+      Left & Quarters (disabled)
+      Right & Left (disabled)
+      Right & Quarters (disabled)
+      Top & Bottom (disabled)
+      Top & Quarters (disabled)
+      Bottom & Top (disabled)
+      Bottom & Quarters (disabled)
+      Quarters (disabled)
+      --- (disabled)
+      Return to Previous Size [28:R] (disabled)
+  Full Screen Tile (disabled)
+  --- (disabled)
+  Remove Window from Set (disabled)
+  Cycle Through Windows [0:`] (disabled)
+  --- (disabled)
+  Bring All to Front
+  Arrange in Front
+  --- (disabled)
+  Show Previous Tab [13:	] (disabled)
+  Show Next Tab [12:	] (disabled)
+  Move Tab to New Window (disabled)
+  Merge All Windows (disabled)
+  --- (disabled)
+  --- (disabled)
+  Open Main Window [0:1]
+  Open Mixer [0:2]
+  --- (disabled)
+  Open Smart Controls
+  Open Piano Roll [0:4]
+  Open Score Editor [0:5]
+  Open Step Sequencer [0:3]
+  Open Step Editor (disabled)
+  Open Audio Track Editor
+  Open Audio File Editor [0:6] (disabled)
+  Open Smart Tempo Editor (disabled)
+  --- (disabled)
+  Open Event List [0:7]
+  Open Signature List
+  Open Project Audio [0:8]
+  --- (disabled)
+  Open MIDI Transform [0:9] (disabled)
+  --- (disabled)
+  Open Transport Float
+  Event Float [10:E]
+  Region Inspector Float [11:R]
+  --- (disabled)
+  Keyboard
+  Musical Typing [0:K]
+  Step Input Keyboard [2:K]
+  --- (disabled)
+  All Plug-in Windows [8:V]
+  --- (disabled)
+  Untitled 5 - Mixer: Tracks
+  Untitled 5 - Tracks
+## 1
+  Screenset 1 (Tracks/Mixer/Library, Mixer) [8:1]
+  --- (disabled)
+  Duplicate…
+  Rename…
+  --- (disabled)
+  Delete
+  --- (disabled)
+  Lock
+  Revert to Saved
+## Help
+  Quick Help
+  Quick Help appears as
+      Inspector Pane
+      Floating Window
+      Bubbles at Pointer Location
+  --- (disabled)
+  Logic Pro Help
+  Logic Pro Instruments
+  Logic Pro Effects
+  Logic Pro Control Surfaces Support
+  --- (disabled)
+  What’s New in Logic Pro
+  Release Notes
+  --- (disabled)
+  Logic Pro Support
+  Logic Pro on the Web
+  Logic Pro Discussions
+  Create Support Profile…

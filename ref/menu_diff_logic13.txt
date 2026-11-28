@@ -1,0 +1,33 @@
+Logic Pro
+  missing in Overdub: About Logic Pro, Activity Monitor, Allocations & Leaks, Audio..., Automation..., Bypass All Control Surfaces, Chord Grid Library..., Control Surfaces, Control Surfaces..., Controller Assignments..., Edit Assignments..., File Activity, French, General..., German, Hide Logic Pro, Hide Others, Italian, Japanese, Key Commands, Learn About Apple Creator Studio..., Learn About Logic Remote..., Learn Assignment for “no destination parameter”, MIDI..., Movie..., My Info..., Plug-in Manager..., Presets, Provide Logic Pro Feedback, Quit Logic Pro, Rebuild Defaults, Recording..., Reset All Settings Except Key Command Assignments..., Score..., Services, Services Settings..., Settings, Settings..., Setup..., Show All, Simplified Chinese, Sound Library..., Spanish, Swedish, System Trace, Time Profile Active Application, Time Profile App Under Mouse, Time Profile Entire System, Toggle Instruments Recording, U.S., View..., • Pro Tools
+  only in Overdub: 
+File
+  missing in Overdub: Add to Browser..., Edit Alternatives..., Export Alternative as Project..., New Alternative..., Selected Track(s) as MainStage Patch..., Selected Track(s) as MainStage Set...
+  only in Overdub: Region/Cell to Loop Library...
+Edit
+  missing in Overdub: 
+  only in Overdub: 
+Track
+  missing in Overdub: Show Arrangement Track, Show Beat Mapping Track, Show Chord Track, Show Global Tracks, Show Marker Track, Show Master Track, Show Movie Track, Show Signature Track, Show Tempo Track, Show Track Alternatives
+  only in Overdub: Arrangement Track, Beat Mapping Track, Chord Track, Marker Track, Master Track, Movie Track, Signature Track, Tempo Track, Track Alternatives, Transposition Track
+Navigate
+  missing in Overdub: 
+  only in Overdub: 
+Record
+  missing in Overdub: 
+  only in Overdub: 
+Mix
+  missing in Overdub: 
+  only in Overdub: 
+View
+  missing in Overdub: Show Browser, Show Colors, Show Control Bar, Show Editor, Show Inspector, Show List Editors, Show Mixer, Show Movie Window, Show Note Pads, Show Project Files, Show Smart Controls, Show Toolbar
+  only in Overdub: Browsers, Colors, Control Bar, Editor, Inspector, Library, List Editors, Loop Browser, Mixer, Movie Window, Note Pads, Show All Tabs, Show Tab Bar, Smart Controls, Toolbar
+Window
+  missing in Overdub: Play Surface, Sample - Tracks
+  only in Overdub: Keyboard, Merge All Windows, Move Tab to New Window, Show Next Tab, Show Previous Tab, Untitled 5 - Mixer: Tracks, Untitled 5 - Tracks
+1
+  missing in Overdub: Delete, Duplicate..., Lock, Rename..., Revert to Saved, Screenset 1 (Tracks)
+  only in Overdub: 
+Help
+  missing in Overdub: 
+  only in Overdub: 
