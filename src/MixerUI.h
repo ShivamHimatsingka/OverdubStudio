@@ -1366,7 +1366,68 @@ public:
         trackName.setEditable (false, true);
         trackName.onTextChange = [this] { if (auto* t = app.selectedTrack()) if (trackName.getText().trim().isNotEmpty()) { app.begin(); t->name = trackName.getText().trim(); app.changed(); } };
         startTimerHz (30);
+        startSwift();
     }
+
+   #if JUCE_MAC
+    std::unique_ptr<SwiftDialog> sw; juce::String lastJson;
+    /** The Inspector's sections in SwiftUI (src/swiftui/Dialogs.swift, kind "inspector"). The JUCE widgets below stay as the model: their values go out as JSON, the events set them and call their handlers. */
+    void startSwift()
+    {
+        if (! SwiftDialog::enabled()) return;
+        sw = std::make_unique<SwiftDialog> ("inspector", juce::var (new juce::DynamicObject())); addAndMakeVisible (*sw);
+        sw->onEvent = [this] (const juce::String& name, const juce::var& v)
+        {
+            if (name == "section") { const int i = (int) v["i"]; if (i == 0) app.inspQuickOpen = ! app.inspQuickOpen; else if (i == 1) app.inspRegionOpen = ! app.inspRegionOpen; else if (i == 2) app.inspTrackOpen = ! app.inspTrackOpen; else app.inspFxOpen = ! app.inspFxOpen; app.saveLayout(); sync(); resized(); return; }
+            if (name == "colour") { if (auto* t = app.selectedTrack()) { app.begin(); t->colour = (int) v["c"]; app.changed(); } return; }
+            auto* c = widget (v["k"].toString()); if (c == nullptr) return;
+            if (name == "toggle") { if (auto* b = dynamic_cast<juce::ToggleButton*> (c)) { b->setToggleState ((bool) v["v"], juce::dontSendNotification); if (b->onClick) b->onClick(); } }
+            else if (name == "popup") { if (auto* cb = dynamic_cast<juce::ComboBox*> (c)) cb->setSelectedItemIndex ((int) v["i"], juce::sendNotificationSync); }
+            else if (name == "begin") { if (auto* s = dynamic_cast<juce::Slider*> (c)) if (s->onDragStart) s->onDragStart(); }
+            else if (name == "value") { if (auto* s = dynamic_cast<juce::Slider*> (c)) s->setValue ((double) v["v"], juce::sendNotificationSync); }
+            else if (name == "press") { if (auto* b = dynamic_cast<juce::Button*> (c)) if (b->onClick) b->onClick(); }
+            sync();
+        };
+    }
+    juce::Component* widget (const juce::String& k)
+    {
+        struct E { const char* n; juce::Component* c; };
+        const E all[] = { { "muteBox", &muteBox }, { "loopBox", &loopBox }, { "quantBox", &quantBox }, { "transpose", &transpose }, { "velocity", &velocity }, { "gain", &gain }, { "pitchBar", &pitchBar }, { "speedBar", &speedBar },
+                          { "flexBox", &flexBox }, { "detectBtn", &detectBtn }, { "bpmBar", &bpmBar }, { "formantBox", &formantBox }, { "groupBox", &groupBox }, { "outBox", &outBox }, { "freezeBtn", &freezeBtn }, { "hideBtn", &hideBtn }, { "dupBtn", &dupBtn },
+                          { "arpBox", &arpBox }, { "patBox", &patBox }, { "rateBox", &rateBox }, { "octBar", &octBar }, { "gateBar", &gateBar }, { "chordBox", &chordBox }, { "chordTypeBox", &chordTypeBox }, { "trBar", &trBar } };
+        for (auto& e : all) if (k == e.n) return e.c;
+        return nullptr;
+    }
+    void pushSwift()
+    {
+        if (sw == nullptr) return;
+        auto* o = new juce::DynamicObject(); juce::var v (o); auto* ws = new juce::DynamicObject();
+        static const char* const keys[] = { "muteBox", "loopBox", "quantBox", "transpose", "velocity", "gain", "pitchBar", "speedBar", "flexBox", "detectBtn", "bpmBar", "formantBox", "groupBox", "outBox", "freezeBtn", "hideBtn", "dupBtn", "arpBox", "patBox", "rateBox", "octBar", "gateBar", "chordBox", "chordTypeBox", "trBar" };
+        for (auto* k : keys)
+        {
+            auto* c = widget (k); auto* d = new juce::DynamicObject(); d->setProperty ("vis", c->isVisible()); d->setProperty ("en", c->isEnabled());
+            if (auto* b = dynamic_cast<juce::ToggleButton*> (c)) d->setProperty ("v", b->getToggleState());
+            else if (auto* cb = dynamic_cast<juce::ComboBox*> (c)) { juce::Array<juce::var> items; for (int i = 0; i < cb->getNumItems(); ++i) items.add (cb->getItemText (i)); d->setProperty ("items", items); d->setProperty ("i", cb->getSelectedItemIndex()); }
+            else if (auto* s = dynamic_cast<juce::Slider*> (c)) { d->setProperty ("v", s->getValue()); d->setProperty ("lo", s->getMinimum()); d->setProperty ("hi", s->getMaximum()); d->setProperty ("step", s->getInterval()); d->setProperty ("suffix", s->getTextValueSuffix()); }
+            else if (auto* b = dynamic_cast<juce::Button*> (c)) d->setProperty ("text", b->getButtonText());
+            ws->setProperty (k, juce::var (d));
+        }
+        o->setProperty ("w", juce::var (ws));
+        Track* owner = nullptr; auto* r = app.song.region (app.selRegion, &owner); auto* t = app.selectedTrack();
+        o->setProperty ("quickOpen", app.inspQuickOpen); o->setProperty ("regionOpen", app.inspRegionOpen); o->setProperty ("trackOpen", app.inspTrackOpen); o->setProperty ("fxOpen", app.inspFxOpen); o->setProperty ("fxShown", fxShown);
+        o->setProperty ("audio", audioShown); o->setProperty ("hasTrack", t != nullptr); o->setProperty ("helpTitle", helpTitle); o->setProperty ("helpBody", helpBody);
+        o->setProperty ("regionName", r != nullptr ? r->name : juce::String ("none selected")); o->setProperty ("trackName", t != nullptr ? t->name : juce::String ("none selected"));
+        o->setProperty ("soundName", t != nullptr ? TrackHeaders::soundName (*t) : juce::String());
+        juce::Array<juce::var> sw8; for (int c = 0; c < 8; ++c) sw8.add ("#" + Theme::track (c).toDisplayString (false)); o->setProperty ("swatches", sw8);
+        o->setProperty ("colour", t != nullptr ? t->colour : 0); o->setProperty ("colourHex", "#" + Theme::track (t != nullptr ? t->colour : 0).toDisplayString (false));
+        const auto json = juce::JSON::toString (v, true); if (json == lastJson) return; lastJson = json; sw->update (v);
+    }
+    void layoutSwift() { if (sw == nullptr) return; const int top = juce::jmax (yStrips(), getHeight() - 580); sw->setBounds (0, 0, getWidth() - 1, juce::jmax (0, top)); for (auto* c : getChildren()) if (c != sw.get() && c != left.get() && c != right.get()) c->setVisible (false); }
+   #else
+    void startSwift() {}
+    void pushSwift() {}
+    void layoutSwift() {}
+   #endif
 
     void sync()
     {
@@ -1428,6 +1489,8 @@ public:
         if (left != nullptr) left->update();
         if (right != nullptr) right->update();
         updateMidiFxState();
+        pushSwift();
+        layoutSwift();
         updating = false;
         repaint();
     }
@@ -1473,6 +1536,7 @@ public:
         const int w = strips.getWidth() / 2;
         if (left != nullptr) left->setBounds (strips.removeFromLeft (w));
         if (right != nullptr) right->setBounds (strips);
+        layoutSwift();
     }
 
     void mouseDown (const juce::MouseEvent& e) override

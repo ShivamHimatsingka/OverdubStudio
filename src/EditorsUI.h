@@ -1,4 +1,5 @@
 #pragma once
+#include "SwiftDialog.h"
 #include "PianoRollUI.h"
 
 // ============================================================================
@@ -35,18 +36,56 @@ public:
         search.setIndents (30, 4); search.setJustification (juce::Justification::centredLeft);
         search.onTextChange = [this] { rebuild(); };
         addAndMakeVisible (search);
+        startSwift();
     }
 
     /** Library lists the sounds the way Logic does: categories with a chevron that open into their patches (a back row leads out), and a search field that looks through all of them. */
+   #if JUCE_MAC
+    std::unique_ptr<SwiftDialog> sw; juce::String lastJson;
+    /** The Browser as SwiftUI (src/swiftui/Dialogs.swift, kind "browser"): the rows and the selected category go in as JSON, picks come back. */
+    void startSwift()
+    {
+        if (! SwiftDialog::enabled()) return;
+        sw = std::make_unique<SwiftDialog> ("browser", juce::var (new juce::DynamicObject())); addAndMakeVisible (*sw);
+        sw->onEvent = [this] (const juce::String& name, const juce::var& v)
+        {
+            if (name == "search") { search.setText (v["text"].toString(), false); rebuild(); pushSwift(); }
+            else if (name == "cat") { search.setText ({}, false); openCat = (int) v["i"] - 1; rebuild(); pushSwift(); }
+            else if (name == "pick") { pick ((int) v["i"]); pushSwift(); }
+        };
+    }
+    bool isCurrentRow (int kind, int value) const
+    {
+        auto* t = app.selectedTrack(); if (t == nullptr) return false;
+        return (kind == (int) Drums && ! t->hasInstrument && t->drums) || (kind == (int) Patch && ! t->hasInstrument && ! t->drums && t->program == value)
+               || (kind == (int) Plugin && t->hasInstrument && t->instrument.name == plugins[(size_t) value].name);
+    }
+    void pushSwift()
+    {
+        if (sw == nullptr) return;
+        auto* o = new juce::DynamicObject(); juce::var v (o); juce::Array<juce::var> jr, cats;
+        for (auto& r : rows) { auto* x = new juce::DynamicObject(); x->setProperty ("text", r.text); x->setProperty ("kind", (int) r.kind); x->setProperty ("cur", isCurrentRow ((int) r.kind, r.value)); jr.add (juce::var (x)); }
+        cats.add ("All"); for (int f = 0; f < 16; ++f) cats.add (GM::families[f]); cats.add ("Plug-in Instruments");
+        o->setProperty ("rows", jr); o->setProperty ("cats", cats); o->setProperty ("cat", openCat); o->setProperty ("wide", getWidth() >= 380);
+        const auto json = juce::JSON::toString (v, true); if (json == lastJson) return; lastJson = json; sw->update (v);
+    }
+   #else
+    void startSwift() {}
+    void pushSwift() {}
+   #endif
+
     void sync()
     {
         const int count = app.engine.known.getNumTypes();
         if (rows.empty() || count != pluginCount) { pluginCount = count; plugins.clear(); for (auto& d : app.engine.known.getTypes()) if (d.isInstrument) plugins.push_back (d); rebuild(); }
-        list.repaint(); repaint();
+        list.repaint(); repaint(); pushSwift();
     }
 
     void resized() override
     {
+       #if JUCE_MAC
+        if (sw != nullptr) { for (auto* c : getChildren()) c->setVisible (c == sw.get()); sw->setBounds (getLocalBounds()); pushSwift(); return; }
+       #endif
         // Logic Pro 13's Browser: a title, a search field, then a sidebar of categories next to the list of sounds
         auto r = getLocalBounds().withTrimmedTop (40);
         search.setBounds (r.removeFromTop (34).reduced (10, 3));
@@ -142,7 +181,8 @@ private:
             g.setColour (Theme::dim); g.strokePath (chev, juce::PathStrokeType (1.6f, juce::PathStrokeType::curved, juce::PathStrokeType::rounded));
         }
     }
-    void listBoxItemClicked (int row, const juce::MouseEvent&) override
+    void listBoxItemClicked (int row, const juce::MouseEvent&) override { pick (row); }
+    void pick (int row)
     {
         if (row < 0 || row >= (int) rows.size()) return;
         auto& r = rows[(size_t) row];

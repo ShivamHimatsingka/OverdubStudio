@@ -8,15 +8,16 @@ Decision: everything the person sees and touches is SwiftUI; everything that mak
 - Swift to C++: numeric action ids (control bar, toolbar) or named events with a JSON payload (dialogs), delivered on the main thread and mapped to the same handlers the drawn controls used.
 - The self-test (`--test`) and `--juce-ui` run the old drawn interface, so the regression suite still covers the model and the engine without depending on SwiftUI.
 
+## Rule used to decide
+SwiftUI where it looks better and more polished than drawing by hand: text, forms, lists, pop-ups, buttons, dialogs. Custom drawn (JUCE/CoreGraphics) where the thing is an instrument or a drawing surface: the timeline, ruler, regions, piano roll and other editors, and the mixer's faders, knobs and meters. Track headers stay drawn because each row has to stay aligned with its timeline lane while scrolling and dragging.
+
 ## Done (SwiftUI)
-Control bar and title strip, tracks toolbar, project chooser, Create New Track sheet, form panels (`FormPanel`), alerts and prompts (`OdAlert`, replacing `juce::AlertWindow` everywhere except the multi-line notes box), the icon tab strip of the Settings window.
+Control bar and title strip, tracks toolbar, project chooser, Create New Track sheet, form panels (`FormPanel`), alerts and prompts (`OdAlert`, replacing `juce::AlertWindow` everywhere except the multi-line notes box), the icon tab strip of the Settings window, the Browser (sound library) and the Inspector sections (Quick Help, Region, Track, MIDI FX). The Inspector's JUCE widgets stay as its model: their values go out as JSON and the events set them and call their handlers, so the editing logic is unchanged.
 
 ## Still JUCE, in the order worth porting
-1. Inspector (Region / Track / MIDI FX rows, Quick Help) and the channel strip: ordinary controls, the next easiest.
-2. Mixer window (strips, faders, meters): SwiftUI views with drag gestures; meters need a timer-driven state feed.
-3. Track headers and the Library/Browser list.
-4. Settings pages and the other floating windows (`FormPane` pages, loop browser, list editors, step sequencer, score): ordinary controls.
-5. Timeline, ruler, piano roll, audio editor, flex editor, score: custom drawing; port with `Canvas` plus hit testing, or keep a Metal/CoreGraphics view embedded in SwiftUI (`NSViewRepresentable`) because these are drawing surfaces, not controls.
+1. Settings pages and the other floating windows (`FormPane` pages, loop browser, list editors): ordinary controls, same JSON skin approach as the Inspector.
+2. The strip's button rows (Setting, inserts, sends, output, automation): ordinary buttons, but they live inside the drawn strip; only worth moving together with the strip.
+3. Timeline, ruler, track headers, piano roll, audio editor, flex editor, score: custom drawing; stay drawn (or an embedded CoreGraphics/Metal view inside SwiftUI).
 6. Widgets that exist only in JUCE and need a native replacement: `AudioDeviceSelectorComponent` (audio device and MIDI input choice, needs a small C++ bridge to `AudioDeviceManager`), `PluginListComponent` (plug-in list and scan), `FileChooser` (can become `NSOpenPanel`/`NSSavePanel`), and the popup menus (`NativeMenu` already uses `NSMenu`).
 7. Remove the JUCE drawn versions once the SwiftUI ones are the only ones used, move the self-test to drive the bridge, and drop `Theme.h`/`MacLook.h` drawing.
 

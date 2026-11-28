@@ -140,13 +140,13 @@ struct ToolbarView: View {
                     Rectangle().fill(Color.white.opacity(0.10)).frame(width: 1, height: 14)
                     PopupButton(items: ToolbarView.toolNames, checked: m.int("alt"), onPick: { m.act(140 + $0) }) { toolCell(m.int("alt")) }
                 }.background(RoundedRectangle(cornerRadius: 5).fill(Color.tbFill)).frame(height: 24).fixedSize()
-                Text("Snap:").font(.system(size: 14.5)).foregroundColor(.tbDim).padding(.leading, 14)
+                Text("Snap:").font(.system(size: 14.5)).foregroundColor(.tbDim).lineLimit(1).fixedSize().padding(.leading, 14)
                 Button(action: { m.act(160) }) {
                     Image(systemName: "power").font(.system(size: 13, weight: .semibold)).foregroundColor(.white).frame(width: 31, height: 24)
                         .background(RoundedRectangle(cornerRadius: 5).fill(m.b("snapOn") ? Color.tbBlue : Color.tbFill))
                 }.buttonStyle(PlainButtonStyle())
                 PopupButton(items: ToolbarView.snapNames, checked: m.int("snap"), onPick: { m.act(161 + $0) }) { PopupLabel(text: ToolbarView.snapNames[min(3, max(0, m.int("snap")))], width: 134) }
-                Text("Drag:").font(.system(size: 14.5)).foregroundColor(.tbDim).padding(.leading, 6)
+                Text("Drag:").font(.system(size: 14.5)).foregroundColor(.tbDim).lineLimit(1).fixedSize().padding(.leading, 6)
                 PopupButton(items: ["X-Fade", "Overlap"], checked: m.int("drag"), onPick: { m.act(170 + $0) }) { PopupLabel(text: m.int("drag") == 0 ? "X-Fade" : "Overlap", width: 109) }
                 Image(systemName: "arrow.up.and.down").font(.system(size: 11, weight: .semibold)).foregroundColor(.tbInk).padding(.leading, 12)
                 FlatSlider(value: m.num("height")) { m.act(181, $0) }.frame(width: 50, height: 26)

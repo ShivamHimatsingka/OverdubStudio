@@ -27,6 +27,7 @@ final class DialogModel: ObservableObject {
     func strings(_ k: String) -> [String] { (cfg[k] as? [String]) ?? [] }
     func str(_ k: String) -> String { (cfg[k] as? String) ?? "" }
     func int(_ k: String) -> Int { (cfg[k] as? Int) ?? 0 }
+    func b(_ k: String) -> Bool { (cfg[k] as? Bool) ?? false }
 }
 
 struct DlgButton: View {
@@ -401,6 +402,61 @@ struct TabStripView: View {
     }
 }
 
+
+// MARK: the Browser (sound library) panel
+
+struct BrowserView: View {
+    @ObservedObject var m: DialogModel
+    @State private var query = ""
+    var rows: [[String: Any]] { (m.cfg["rows"] as? [[String: Any]]) ?? [] }
+    var body: some View {
+        let cats = m.strings("cats"); let cat = m.int("cat")
+        VStack(spacing: 0) {
+            Text("Browser").font(.system(size: 14.5, weight: .semibold)).foregroundColor(.white).frame(height: 38)
+            HStack(spacing: 8) {
+                Image(systemName: "magnifyingglass").font(.system(size: 13)).foregroundColor(.dlgDim)
+                TextField("Search", text: $query).textFieldStyle(PlainTextFieldStyle()).font(.system(size: 14)).foregroundColor(.white)
+                    .onChange(of: query) { v in m.send("search", ["text": v]) }
+            }
+            .padding(.horizontal, 10).frame(height: 28).background(RoundedRectangle(cornerRadius: 8).fill(Color(red: 0.11, green: 0.11, blue: 0.11)))
+            .padding(.horizontal, 10).padding(.bottom, 8)
+            Rectangle().fill(Color.black).frame(height: 1)
+            HStack(spacing: 0) {
+                if m.b("wide") {
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 2) {
+                            ForEach(0..<cats.count, id: \.self) { i in
+                                Button(action: { query = ""; m.send("cat", ["i": i]) }) {
+                                    Text(cats[i]).font(.system(size: 14, weight: i == cat + 1 ? .semibold : .regular)).foregroundColor(.white)
+                                        .padding(.leading, 12).frame(maxWidth: .infinity, alignment: .leading).frame(height: 28)
+                                        .background(RoundedRectangle(cornerRadius: 5).fill(i == cat + 1 ? Color(red: 0.23, green: 0.23, blue: 0.23) : Color.clear))
+                                }.buttonStyle(PlainButtonStyle())
+                            }
+                        }.padding(8)
+                    }.frame(width: 190)
+                    Rectangle().fill(Color(red: 0.23, green: 0.23, blue: 0.23)).frame(width: 1)
+                }
+                ScrollView {
+                    LazyVStack(spacing: 0) {
+                        ForEach(0..<rows.count, id: \.self) { i in
+                            let r = rows[i]; let kind = (r["kind"] as? Int) ?? 0; let cur = (r["cur"] as? Bool) ?? false
+                            HStack(spacing: 10) {
+                                if kind >= 3 { Image(systemName: "pianokeys").font(.system(size: 12)).foregroundColor(Color(red: 0.30, green: 0.63, blue: 0.26)).frame(width: 18) }
+                                Text((r["text"] as? String) ?? "").font(.system(size: 14.5)).foregroundColor(kind == 0 ? .dlgDim : .white).lineLimit(1)
+                                Spacer()
+                            }
+                            .padding(.horizontal, 12).frame(height: 26)
+                            .background(cur ? Color.dlgAccent : (i % 2 == 0 ? Color(red: 0.12, green: 0.12, blue: 0.12) : Color(red: 0.15, green: 0.15, blue: 0.15)))
+                            .contentShape(Rectangle()).onTapGesture { m.send("pick", ["i": i]) }
+                        }
+                    }
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity).background(Color(red: 0.15, green: 0.15, blue: 0.15))
+    }
+}
+
 // MARK: entry
 
 struct DialogRoot: View {
@@ -412,6 +468,8 @@ struct DialogRoot: View {
             else if kind == "newTrack" { NewTrackView(m: m) }
             else if kind == "form" { FormView(m: m) }
             else if kind == "tabs" { TabStripView(m: m) }
+            else if kind == "browser" { BrowserView(m: m) }
+            else if kind == "inspector" { InspectorView(m: m) }
             else { AlertView(m: m) }
         }.colorScheme(.dark).ignoresSafeArea()
     }
@@ -433,3 +491,146 @@ struct DialogRoot: View {
         if let t = config["tempo"] as? Double { model.tempo = t }
     }
 }
+
+// MARK: the Inspector (Region / Track / MIDI FX sections above the two channel strips)
+
+struct InspectorView: View {
+    @ObservedObject var m: DialogModel
+    func w(_ k: String) -> [String: Any] { ((m.cfg["w"] as? [String: Any])?[k] as? [String: Any]) ?? [:] }
+    func vis(_ k: String) -> Bool { (w(k)["vis"] as? Bool) ?? false }
+    func en(_ k: String) -> Bool { (w(k)["en"] as? Bool) ?? true }
+
+    func header(_ title: String, _ value: String, open: Bool, id: Int) -> some View {
+        Button(action: { m.send("section", ["i": id]) }) {
+            HStack(spacing: 6) {
+                Text(title == "Quick Help" ? title : title + ":").font(.system(size: 15, weight: .semibold)).foregroundColor(.white)
+                Text(value).font(.system(size: 15)).foregroundColor(Color(red: 0.72, green: 0.72, blue: 0.72)).lineLimit(1)
+                Spacer()
+                Image(systemName: open ? "chevron.down" : "chevron.right").font(.system(size: 11, weight: .semibold)).foregroundColor(.dlgDim)
+            }
+            .padding(.horizontal, 12).frame(height: 40)
+            .background(Color.white.opacity(0.045))
+            .overlay(Rectangle().fill(Color.black.opacity(0.7)).frame(height: 1), alignment: .bottom)
+        }.buttonStyle(PlainButtonStyle())
+    }
+
+    func toggle(_ k: String, _ label: String) -> some View {
+        let on = (w(k)["v"] as? Bool) ?? false
+        return Button(action: { m.send("toggle", ["k": k, "v": !on]) }) {
+            HStack(spacing: 7) {
+                ZStack { RoundedRectangle(cornerRadius: 4).fill(on ? Color.dlgAccent : Color(red: 0.22, green: 0.22, blue: 0.22)).frame(width: 15, height: 15)
+                    if on { Image(systemName: "checkmark").font(.system(size: 9, weight: .bold)).foregroundColor(.white) } }
+                Text(label).font(.system(size: 14)).foregroundColor(.white)
+            }.opacity(en(k) ? 1 : 0.4)
+        }.buttonStyle(PlainButtonStyle()).disabled(!en(k))
+    }
+
+    func popup(_ k: String, _ label: String) -> some View {
+        let items = (w(k)["items"] as? [String]) ?? []; let sel = (w(k)["i"] as? Int) ?? 0
+        return HStack(spacing: 8) {
+            Text(label).font(.system(size: 14)).foregroundColor(Color(red: 0.72, green: 0.72, blue: 0.72)).frame(width: 78, alignment: .trailing)
+            PopupButton(items: items, checked: sel, onPick: { m.send("popup", ["k": k, "i": $0]) }) {
+                HStack { Text(items.indices.contains(sel) ? items[sel] : "").font(.system(size: 14)).foregroundColor(.white).lineLimit(1); Spacer(minLength: 0)
+                    Image(systemName: "chevron.up.chevron.down").font(.system(size: 9, weight: .semibold)).foregroundColor(.dlgDim) }
+                .padding(.horizontal, 9).frame(height: 24).background(RoundedRectangle(cornerRadius: 5).fill(Color(red: 0.22, green: 0.22, blue: 0.22)))
+            }.opacity(en(k) ? 1 : 0.4).disabled(!en(k))
+        }
+    }
+
+    func value(_ k: String, _ label: String) -> some View {
+        let v = (w(k)["v"] as? Double) ?? 0, lo = (w(k)["lo"] as? Double) ?? 0, hi = (w(k)["hi"] as? Double) ?? 1, step = (w(k)["step"] as? Double) ?? 1
+        let suffix = (w(k)["suffix"] as? String) ?? ""
+        let text = (step < 1 ? String(format: "%.1f", v) : String(Int(v.rounded()))) + suffix
+        return HStack(spacing: 8) {
+            Text(label).font(.system(size: 14)).foregroundColor(Color(red: 0.72, green: 0.72, blue: 0.72)).frame(width: 78, alignment: .trailing)
+            GeometryReader { geo in
+                ZStack {
+                    RoundedRectangle(cornerRadius: 5).fill(Color(red: 0.12, green: 0.12, blue: 0.12))
+                    RoundedRectangle(cornerRadius: 5).fill(Color(red: 0.2, green: 0.2, blue: 0.2)).frame(width: geo.size.width * CGFloat((v - lo) / max(0.0001, hi - lo))).frame(maxWidth: .infinity, alignment: .leading)
+                    Text(text).font(.system(size: 14)).foregroundColor(.white)
+                }
+                .contentShape(Rectangle())
+                .gesture(DragGesture(minimumDistance: 0).onChanged { g in
+                    if abs(g.translation.width) < 1 && abs(g.translation.height) < 1 { m.send("begin", ["k": k]) }
+                    var nv = lo + Double(max(0, min(1, g.location.x / geo.size.width))) * (hi - lo)
+                    nv = (nv / step).rounded() * step
+                    m.send("value", ["k": k, "v": min(hi, max(lo, nv))])
+                })
+            }.frame(height: 24)
+            .opacity(en(k) ? 1 : 0.4).disabled(!en(k))
+        }
+    }
+
+    func button(_ k: String, _ title: String) -> some View {
+        Button(action: { m.send("press", ["k": k]) }) {
+            Text(((w(k)["text"] as? String) ?? title)).font(.system(size: 13.5)).foregroundColor(.white).frame(maxWidth: .infinity).frame(height: 26)
+                .background(RoundedRectangle(cornerRadius: 5).fill(Color(red: 0.22, green: 0.22, blue: 0.22)))
+        }.buttonStyle(PlainButtonStyle()).opacity(en(k) ? 1 : 0.4).disabled(!en(k)).accessibilityLabel(Text(title))
+    }
+
+    var body: some View {
+        let audio = m.b("audio"); let hasTrack = m.b("hasTrack")
+        ScrollView {
+            VStack(spacing: 0) {
+                header("Quick Help", "", open: m.b("quickOpen"), id: 0)
+                if m.b("quickOpen") {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(m.str("helpTitle")).font(.system(size: 14, weight: .semibold)).foregroundColor(.white)
+                        Text(m.str("helpBody")).font(.system(size: 13.5)).foregroundColor(.white).fixedSize(horizontal: false, vertical: true)
+                    }.frame(maxWidth: .infinity, minHeight: 110, alignment: .topLeading).padding(12)
+                }
+                header("Region", m.str("regionName"), open: m.b("regionOpen"), id: 1)
+                if m.b("regionOpen") {
+                    VStack(alignment: .leading, spacing: 8) {
+                        HStack(spacing: 18) { toggle("muteBox", "Mute"); toggle("loopBox", "Loop") }.padding(.leading, 86)
+                        if audio {
+                            value("gain", "Gain"); value("pitchBar", "Pitch"); value("speedBar", "Speed")
+                            HStack(spacing: 8) { Spacer().frame(width: 86); toggle("flexBox", "Flex Time"); button("detectBtn", "Detect Tempo") }
+                            value("bpmBar", "Tempo"); HStack { Spacer().frame(width: 86); toggle("formantBox", "Formant") }
+                        } else {
+                            popup("quantBox", "Quantize"); value("transpose", "Transpose"); value("velocity", "Velocity")
+                        }
+                    }.padding(.vertical, 10).padding(.horizontal, 10)
+                }
+                header("Track", m.str("trackName"), open: m.b("trackOpen"), id: 2)
+                if m.b("trackOpen") && hasTrack {
+                    VStack(alignment: .leading, spacing: 8) {
+                        HStack(spacing: 10) {
+                            RoundedRectangle(cornerRadius: 8).fill(Color(hex: m.str("colourHex"))).frame(width: 34, height: 34)
+                            VStack(alignment: .leading, spacing: 2) { Text(m.str("trackName")).font(.system(size: 14, weight: .semibold)).foregroundColor(.white); Text(m.str("soundName")).font(.system(size: 12)).foregroundColor(.dlgDim) }
+                        }
+                        HStack(spacing: 4) {
+                            Text("Colour:").font(.system(size: 14)).foregroundColor(Color(red: 0.72, green: 0.72, blue: 0.72)).frame(width: 60, alignment: .trailing)
+                            ForEach(0..<8, id: \.self) { c in
+                                Circle().fill(Color(hex: ((m.cfg["swatches"] as? [String]) ?? [])[safe: c] ?? "#888888")).frame(width: 15, height: 15)
+                                    .overlay(Circle().stroke(Color.white, lineWidth: m.int("colour") == c ? 1.4 : 0).padding(-2.5))
+                                    .onTapGesture { m.send("colour", ["c": c]) }
+                            }
+                        }
+                        popup("groupBox", "Group"); popup("outBox", "Output")
+                        HStack(spacing: 6) { button("freezeBtn", "Freeze"); button("hideBtn", "Hide"); button("dupBtn", "Duplicate") }
+                    }.padding(.vertical, 10).padding(.horizontal, 10)
+                }
+                if m.b("fxShown") {
+                    header("MIDI FX", "", open: m.b("fxOpen"), id: 3)
+                    if m.b("fxOpen") {
+                        VStack(alignment: .leading, spacing: 8) {
+                            HStack { toggle("arpBox", "Arpeggiator").padding(.leading, 86); Spacer() }; popup("patBox", "Pattern"); popup("rateBox", "Rate"); value("octBar", "Octaves"); value("gateBar", "Gate")
+                            HStack { toggle("chordBox", "Chord Trigger").padding(.leading, 86); Spacer() }; popup("chordTypeBox", "Chord"); value("trBar", "Transpose")
+                        }.padding(.vertical, 10).padding(.horizontal, 10)
+                    }
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top).background(Color(red: 0.15, green: 0.15, blue: 0.15))
+    }
+}
+
+extension Color {
+    init(hex: String) {
+        var h = hex.trimmingCharacters(in: CharacterSet(charactersIn: "#")); if h.count != 6 { h = "888888" }
+        var v: UInt64 = 0; Scanner(string: h).scanHexInt64(&v)
+        self.init(red: Double((v >> 16) & 0xff) / 255, green: Double((v >> 8) & 0xff) / 255, blue: Double(v & 0xff) / 255)
+    }
+}
+extension Array { subscript(safe i: Int) -> Element? { indices.contains(i) ? self[i] : nil } }
