@@ -1035,7 +1035,7 @@ private:
         else if (id == 8) lane.setMode (CtrlEvent::ChannelPressure, 0);
         else
         {
-            auto* w = new juce::AlertWindow ("Controller", "Controller number (0 to 127)", juce::MessageBoxIconType::NoIcon);
+            auto* w = new OdAlert ("Controller", "Controller number (0 to 127)", juce::MessageBoxIconType::NoIcon);
             w->addTextEditor ("n", juce::String (customCc));
             w->addButton ("OK", 1, juce::KeyPress (juce::KeyPress::returnKey)); w->addButton ("Cancel", 0, juce::KeyPress (juce::KeyPress::escapeKey));
             w->enterModalState (true, juce::ModalCallbackFunction::create ([this, w, laneP] (int res) { if (res == 1) { customCc = juce::jlimit (0, 127, w->getTextEditorContents ("n").getIntValue()); laneP->setMode (CtrlEvent::CC, customCc); } }), true);

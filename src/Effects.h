@@ -1,4 +1,5 @@
 #pragma once
+#include "SwiftAlert.h"
 #include <juce_audio_utils/juce_audio_utils.h>
 #include <juce_dsp/juce_dsp.h>
 #include "Theme.h"
@@ -2640,7 +2641,7 @@ public:
                 if (r >= 100) { f.loadPreset ((*all)[(size_t) (r - 100)]); safe->repaint(); }
                 else if (r == 1)
                 {
-                    auto* w = new juce::AlertWindow ("Save Preset", "Name for this setting:", juce::MessageBoxIconType::NoIcon);
+                    auto* w = new OdAlert ("Save Preset", "Name for this setting:", juce::MessageBoxIconType::NoIcon);
                     w->addTextEditor ("n", f.presetName == "Default" ? juce::String() : f.presetName);
                     w->addButton ("Save", 1, juce::KeyPress (juce::KeyPress::returnKey)); w->addButton ("Cancel", 0, juce::KeyPress (juce::KeyPress::escapeKey));
                     w->enterModalState (true, juce::ModalCallbackFunction::create ([safe, w] (int res) { if (res == 1 && safe != nullptr) { safe->fx.saveUserPreset (w->getTextEditorContents ("n")); safe->repaint(); } }), true);

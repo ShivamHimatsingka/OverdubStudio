@@ -1358,7 +1358,7 @@ public:
         detectBtn.onClick = [this]
         {
             const double bpm = app.detectRegionTempo (app.selRegion);
-            if (bpm <= 0) { juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::NoIcon, "Tempo not found", "No steady pulse was found in this audio (it needs a few seconds of rhythmic material)."); return; }
+            if (bpm <= 0) { OdAlert::showMessageBoxAsync (juce::MessageBoxIconType::NoIcon, "Tempo not found", "No steady pulse was found in this audio (it needs a few seconds of rhythmic material)."); return; }
             edit ([bpm] (Region& r) { r.srcBpm = std::round (bpm * 10.0) / 10.0; });
         };
         trackName.setColour (juce::Label::textColourId, Theme::text);

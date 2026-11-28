@@ -646,7 +646,7 @@ private:
                 else if (r >= 100 && mk < (int) tr->macros.size() && r - 100 < (int) tr->macros[(size_t) mk].targets.size()) { app.begin(); auto& tg = tr->macros[(size_t) mk].targets; tg.erase (tg.begin() + (r - 100)); app.changed(); rebuildKnobs(); }
                 else if (r == 1)
                 {
-                    auto* aw = new juce::AlertWindow ("Rename Macro", "", juce::MessageBoxIconType::NoIcon);
+                    auto* aw = new OdAlert ("Rename Macro", "", juce::MessageBoxIconType::NoIcon);
                     while ((int) tr->macros.size() <= mk) { Macro mm; mm.name = "Macro " + juce::String ((int) tr->macros.size() + 1); tr->macros.push_back (mm); }
                     aw->addTextEditor ("n", tr->macros[(size_t) mk].name); aw->addButton ("OK", 1); aw->addButton ("Cancel", 0);
                     aw->enterModalState (true, juce::ModalCallbackFunction::create ([this, id, mk, aw] (int ok)

@@ -169,7 +169,7 @@ private:
             else if (res >= 100) { if (auto* t = app.song.track (trackId)) for (auto& c : t->cells) if (c.scene == scene) { app.begin(); c.length = (res - 100) * app.song.barBeats(); app.changed(); } }
             else if (res == 2)
             {
-                auto* w = new juce::AlertWindow ("Rename clip", {}, juce::MessageBoxIconType::NoIcon);
+                auto* w = new OdAlert ("Rename clip", {}, juce::MessageBoxIconType::NoIcon);
                 juce::String cur; if (auto* c = app.cellOf (trackId, scene)) cur = c->name;
                 w->addTextEditor ("name", cur); w->addButton ("OK", 1, juce::KeyPress (juce::KeyPress::returnKey)); w->addButton ("Cancel", 0, juce::KeyPress (juce::KeyPress::escapeKey));
                 w->enterModalState (true, juce::ModalCallbackFunction::create ([this, w, trackId, scene] (int r) { if (r == 1) if (auto* t = app.song.track (trackId)) for (auto& c : t->cells) if (c.scene == scene) { app.begin(); c.name = w->getTextEditorContents ("name"); app.changed(); } delete w; }), false);

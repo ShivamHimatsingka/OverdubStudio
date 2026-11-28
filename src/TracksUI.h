@@ -765,7 +765,7 @@ public:
                 else if (res >= 3200 && res < 3200 + 100000) app.assignVca (id, res == 3200 ? 0 : res - 3201);
                 else if (res == 3000) { app.bounceInPlace (id); }
                 else if (res == 3001) app.unfreezeTrack (id);
-                else if (res == 3002) { juce::String err; if (! app.freezeTrack (id, err)) juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::NoIcon, "Could not freeze", err); }
+                else if (res == 3002) { juce::String err; if (! app.freezeTrack (id, err)) OdAlert::showMessageBoxAsync (juce::MessageBoxIconType::NoIcon, "Could not freeze", err); }
                 else if (res == 801) { if (auto* tr = app.song.track (id)) app.setSoloSafe (id, ! tr->soloSafe); }
                 else if (res >= 700 && res <= 799) app.setGroup (id, res == 799 ? app.newGroupId() : res - 700);
                 else if (res >= 600 && res <= 616) { if (auto* tr = app.song.track (id)) { app.begin(); tr->midiOutChannel = res - 600; app.changed(); } }
@@ -926,7 +926,7 @@ private:
     {
         auto* t = app.song.track (id);
         if (t == nullptr) return;
-        auto* w = new juce::AlertWindow ("Rename Track", {}, juce::MessageBoxIconType::NoIcon);
+        auto* w = new OdAlert ("Rename Track", {}, juce::MessageBoxIconType::NoIcon);
         w->addTextEditor ("name", t->name);
         w->addButton ("OK", 1, juce::KeyPress (juce::KeyPress::returnKey));
         w->addButton ("Cancel", 0, juce::KeyPress (juce::KeyPress::escapeKey));
@@ -1276,7 +1276,7 @@ private:
     {
         auto* k = markerById (id);
         if (k == nullptr) return;
-        auto* w = new juce::AlertWindow ("Rename Marker", {}, juce::MessageBoxIconType::NoIcon);
+        auto* w = new OdAlert ("Rename Marker", {}, juce::MessageBoxIconType::NoIcon);
         w->addTextEditor ("name", k->name);
         w->addButton ("OK", 1, juce::KeyPress (juce::KeyPress::returnKey));
         w->addButton ("Cancel", 0, juce::KeyPress (juce::KeyPress::escapeKey));
@@ -1291,7 +1291,7 @@ private:
     {
         auto& s = app.song;
         const double current = idx == -1 ? s.tempo : (idx >= 0 && idx < (int) s.tempoPoints.size() ? s.tempoPoints[(size_t) idx].bpm : s.tempo);
-        auto* w = new juce::AlertWindow ("Tempo", "Beats per minute", juce::MessageBoxIconType::NoIcon);
+        auto* w = new OdAlert ("Tempo", "Beats per minute", juce::MessageBoxIconType::NoIcon);
         w->addTextEditor ("bpm", juce::String (current, 2));
         w->addButton ("OK", 1, juce::KeyPress (juce::KeyPress::returnKey));
         w->addButton ("Cancel", 0, juce::KeyPress (juce::KeyPress::escapeKey));
@@ -1781,12 +1781,12 @@ private:
             else if (res == 9) stripSilenceDialog (id);
             else if (res == 10) app.reverseRegion (id);
             else if (res == 18 || res == 19) { if (app.onTunePitch) app.onTunePitch (id, res - 18); }
-            else if (res == 17) { juce::String err; const int n = app.polyToMidi (id, err); if (n >= 0) juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::NoIcon, "Audio to MIDI", juce::String (n) + " notes were written to a new instrument track. They are an estimate: check them against the audio."); else juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::NoIcon, "Could not convert", err); }
+            else if (res == 17) { juce::String err; const int n = app.polyToMidi (id, err); if (n >= 0) OdAlert::showMessageBoxAsync (juce::MessageBoxIconType::NoIcon, "Audio to MIDI", juce::String (n) + " notes were written to a new instrument track. They are an estimate: check them against the audio."); else OdAlert::showMessageBoxAsync (juce::MessageBoxIconType::NoIcon, "Could not convert", err); }
             else if (res == 16) { if (app.onSplitStems) app.onSplitStems (id); }
-            else if (res == 14 || res == 15) { if (! app.separateRegion (id, res - 14)) juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::NoIcon, "Could not split", "The audio could not be read or is too short."); }
-            else if (res == 12) { if (app.detectChordsFromRegion (id) == 0) juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::NoIcon, "No chords found", "No clear chords were found (this works on sustained harmonic audio at least one bar long)."); }
-            else if (res == 13) { if (app.audioToMidi (id) == 0) juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::NoIcon, "No melody found", "No single-voice melody was found (this works on one instrument or voice at a time)."); }
-            else if (res == 11) { if (! app.setKeyFromRegion (id)) juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::NoIcon, "Key not found", "This audio has no clear pitched content."); }
+            else if (res == 14 || res == 15) { if (! app.separateRegion (id, res - 14)) OdAlert::showMessageBoxAsync (juce::MessageBoxIconType::NoIcon, "Could not split", "The audio could not be read or is too short."); }
+            else if (res == 12) { if (app.detectChordsFromRegion (id) == 0) OdAlert::showMessageBoxAsync (juce::MessageBoxIconType::NoIcon, "No chords found", "No clear chords were found (this works on sustained harmonic audio at least one bar long)."); }
+            else if (res == 13) { if (app.audioToMidi (id) == 0) OdAlert::showMessageBoxAsync (juce::MessageBoxIconType::NoIcon, "No melody found", "No single-voice melody was found (this works on one instrument or voice at a time)."); }
+            else if (res == 11) { if (! app.setKeyFromRegion (id)) OdAlert::showMessageBoxAsync (juce::MessageBoxIconType::NoIcon, "Key not found", "This audio has no clear pitched content."); }
             else if (res == 11) { if (app.normalizeRegion (id) == 0.0) AppState::showError ("Could not normalize", "The loudness of this audio is not known yet (the waveform may still be loading) or it is silent."); }
             else if (res >= 300 && res < 400) { Track* ow = nullptr; app.song.region (id, &ow); if (ow != nullptr) app.activateTake (ow->id, rg->takeGroup, res - 300); }
             else if (res == 400) { app.bottom = BottomPane::editor; app.refresh(); }
@@ -1797,7 +1797,7 @@ private:
 
     void stripSilenceDialog (int id)
     {
-        auto* w = new juce::AlertWindow ("Strip Silence", "Cut this region wherever it is quieter than the threshold.", juce::MessageBoxIconType::NoIcon);
+        auto* w = new OdAlert ("Strip Silence", "Cut this region wherever it is quieter than the threshold.", juce::MessageBoxIconType::NoIcon);
         w->addTextEditor ("thr", "-45", "Threshold (dB):");
         w->addTextEditor ("gap", "200", "Silence must last at least (ms):");
         w->addTextEditor ("pad", "20", "Keep around each part (ms):");
@@ -1815,7 +1815,7 @@ private:
     {
         auto* r = app.song.region (id);
         if (r == nullptr) return;
-        auto* w = new juce::AlertWindow ("Rename Region", {}, juce::MessageBoxIconType::NoIcon);
+        auto* w = new OdAlert ("Rename Region", {}, juce::MessageBoxIconType::NoIcon);
         w->addTextEditor ("name", r->name);
         w->addButton ("OK", 1, juce::KeyPress (juce::KeyPress::returnKey));
         w->addButton ("Cancel", 0, juce::KeyPress (juce::KeyPress::escapeKey));

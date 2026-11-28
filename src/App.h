@@ -1,5 +1,6 @@
 #pragma once
 #include "Engine.h"
+#include "SwiftAlert.h"
 #include "Foreign.h"
 #include "Import.h"
 #include "Interchange.h"
@@ -118,7 +119,7 @@ public:
             lastCrashNotice = restarted ? who + " stopped working in its own process and was restarted with its last saved settings. The project kept playing."
                                         : who + " kept crashing in its own process and was switched off. The project kept playing.";
             announce (lastCrashNotice);
-            juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::NoIcon, "A plug-in crashed", lastCrashNotice);
+            OdAlert::showMessageBoxAsync (juce::MessageBoxIconType::NoIcon, "A plug-in crashed", lastCrashNotice);
         };
     }
 
@@ -1226,7 +1227,7 @@ public:
 
     static void showError (const juce::String& title, const juce::String& msg)
     {
-        juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::NoIcon, title, msg.isEmpty() ? "The plug-in could not be opened." : msg);
+        OdAlert::showMessageBoxAsync (juce::MessageBoxIconType::NoIcon, title, msg.isEmpty() ? "The plug-in could not be opened." : msg);
     }
 
     // ---------- transport ----------

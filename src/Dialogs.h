@@ -1,6 +1,7 @@
 #pragma once
 #include "MixerUI.h"
 #include "MacLook.h"
+#include "SwiftDialog.h"
 
 // Panels shown over the main window: the project chooser and the new-track dialog.
 
@@ -62,8 +63,45 @@ public:
         {
             deviceText = dev->getName(); rateText = juce::String (dev->getCurrentSampleRate() / 1000.0, 1);
         }
+        startSwift();
     }
     ~ProjectChooser() override { setLookAndFeel (nullptr); }
+
+   #if JUCE_MAC
+    std::unique_ptr<SwiftDialog> sw;
+    /** The SwiftUI project chooser (src/swiftui/Dialogs.swift); the JUCE one below stays for the self-test and --juce-ui. */
+    void startSwift()
+    {
+        if (! SwiftDialog::enabled()) return;
+        auto* o = new juce::DynamicObject(); juce::var cfg (o);
+        juce::Array<juce::var> names, blurbs, keys, sigNames, rec;
+        const auto tn = AppState::templateNames(); for (int i = 0; i < tn.size(); ++i) { names.add (tn[i]); blurbs.add (AppState::templateBlurb (i)); }
+        for (int k = 0; k < 12; ++k) keys.add (Chords::keyName (k, false)); for (int k = 0; k < 12; ++k) keys.add (Chords::keyName (k, true));
+        for (int i = 0; i < numSigs; ++i) sigNames.add (juce::String (sigs[i][0]) + "/" + juce::String (sigs[i][1]));
+        for (auto& path : app.recentFiles) { juce::File f (path); auto* r = new juce::DynamicObject(); r->setProperty ("name", f.getFileNameWithoutExtension()); r->setProperty ("dir", f.getParentDirectory().getFullPathName()); r->setProperty ("date", f.getLastModificationTime().formatted ("%d %b %Y")); rec.add (juce::var (r)); }
+        o->setProperty ("names", names); o->setProperty ("blurbs", blurbs); o->setProperty ("keys", keys); o->setProperty ("sigs", sigNames); o->setProperty ("recent", rec);
+        o->setProperty ("device", deviceText); o->setProperty ("rate", rateText); o->setProperty ("tempo", 120.0);
+        sw = std::make_unique<SwiftDialog> ("chooser", cfg);
+        addAndMakeVisible (*sw);
+        sw->onEvent = [this] (const juce::String& name, const juce::var& v)
+        {
+            if (name == "cancel") { if (onCancel) onCancel(); }
+            else if (name == "browse") { if (onBrowse) onBrowse(); }
+            else if (name == "tap") { app.tapTempo(); auto* u = new juce::DynamicObject(); u->setProperty ("tempo", (double) app.song.tempo); sw->update (juce::var (u)); }
+            else if (name == "open") { const int i = (int) v["index"]; if (i >= 0 && i < app.recentFiles.size() && onOpenFile) onOpenFile (juce::File (app.recentFiles[i])); }
+            else if (name == "choose")
+            {
+                NewProjectOptions op; op.templateIndex = (int) v["template"]; op.tempo = juce::jlimit (40.0, 240.0, (double) v["tempo"]);
+                const int k = (int) v["key"]; op.key = k % 12; op.minor = k >= 12;
+                const int s = juce::jlimit (0, numSigs - 1, (int) v["sig"]); op.sigNum = sigs[s][0]; op.sigDen = sigs[s][1];
+                if (onChoose) onChoose (op);
+            }
+        };
+    }
+   #else
+    void startSwift() {}
+   #endif
+
 
     void confirm()
     {
@@ -94,6 +132,9 @@ public:
         tiles = r;
         const bool isNew = page == 0;
         for (auto* c : std::initializer_list<juce::Component*> { &tempo, &keyBox, &sigBox, &tap, &grid, &flex }) c->setVisible (isNew);
+       #if JUCE_MAC
+        if (sw != nullptr) { for (auto* c : getChildren()) c->setVisible (c == sw.get()); sw->setBounds (getLocalBounds()); return; }
+       #endif
         if (isNew)
         {
             const int x = details.getX() + 205;
@@ -260,8 +301,38 @@ public:
         cancel.onClick = [this] { if (onCancel) onCancel(); };
         create.onClick = [this] { confirm(); };
         select (NewTrackChoice::Instrument);
+        startSwift();
     }
     ~NewTrackDialog() override { setLookAndFeel (nullptr); }
+
+   #if JUCE_MAC
+    std::unique_ptr<SwiftDialog> sw;
+    /** The SwiftUI Create New Track sheet (src/swiftui/Dialogs.swift). */
+    void startSwift()
+    {
+        if (! SwiftDialog::enabled()) return;
+        auto* o = new juce::DynamicObject(); juce::var cfg (o);
+        auto arr = [] (const juce::StringArray& a) { juce::Array<juce::var> v; for (auto& s : a) v.add (s); return v; };
+        o->setProperty ("drumStyles", arr (Players::styles (Players::Drums))); o->setProperty ("bassStyles", arr (Players::styles (Players::Bass))); o->setProperty ("keyStyles", arr (Players::styles (Players::Keyboard)));
+        juce::StringArray ins; ins.add ("Inputs 1+2 (stereo)"); for (int c = 0; c < 8; ++c) ins.add ("Input " + juce::String (c + 1) + " (mono)");
+        o->setProperty ("inputs", arr (ins));
+        sw = std::make_unique<SwiftDialog> ("newTrack", cfg);
+        addAndMakeVisible (*sw);
+        sw->onEvent = [this] (const juce::String& name, const juce::var& v)
+        {
+            if (name == "cancel") { if (onCancel) onCancel(); }
+            else if (name == "create")
+            {
+                NewTrackChoice c; c.option = (int) v["option"]; c.count = juce::jlimit (1, 16, (int) v["count"]); c.style = juce::jmax (0, (int) v["style"]);
+                c.input = (int) v["input"]; c.monitor = (bool) v["monitor"]; c.openLibrary = (bool) v["library"];
+                if (onCreate) onCreate (c);
+            }
+        };
+    }
+   #else
+    void startSwift() {}
+   #endif
+
 
     void confirm()
     {
@@ -274,6 +345,9 @@ public:
     // Logic's "Create New Track" sheet, measured in points on a 930 x 633 sheet: four cards, a Details well, and a bottom bar
     void resized() override
     {
+       #if JUCE_MAC
+        if (sw != nullptr) { for (auto* c : getChildren()) c->setVisible (c == sw.get()); sw->setBounds (getLocalBounds()); return; }
+       #endif
         const float sx = (float) getWidth() / 930.0f, sy = (float) getHeight() / 633.0f;
         auto R = [sx, sy] (int x, int y, int w, int h) { return juce::Rectangle<int> ((int) (x * sx), (int) (y * sy), (int) (w * sx), (int) (h * sy)); };
         tilesArea = R (20, 50, 890, 228);

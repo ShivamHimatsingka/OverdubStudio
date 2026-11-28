@@ -258,14 +258,14 @@ public:
     void startUp()
     {
         if (app.engine.crashedPlugin.isNotEmpty())
-            juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::NoIcon, "A plug-in stopped the program",
+            OdAlert::showMessageBoxAsync (juce::MessageBoxIconType::NoIcon, "A plug-in stopped the program",
                 "Overdub Studio closed unexpectedly while \"" + app.engine.crashedPlugin + "\" was loading or playing. That plug-in has been switched off so the project can open safely. You can turn it back on from the Help menu.");
         auto found = app.recoverables();
         if (found.empty()) { showChooser(); return; }
         auto pick = found.front();
         for (auto& f : found) if (f.file.getLastModificationTime() > pick.file.getLastModificationTime()) pick = f;
         const auto what = pick.project != juce::File() ? "\"" + pick.project.getFileNameWithoutExtension() + "\"" : juce::String ("an unsaved project");
-        juce::AlertWindow::showYesNoCancelBox (juce::MessageBoxIconType::NoIcon, "Recover your work?",
+        OdAlert::showYesNoCancelBox (juce::MessageBoxIconType::NoIcon, "Recover your work?",
             "Overdub Studio did not close normally. It kept an automatic copy of " + what + " from " + pick.file.getLastModificationTime().toString (true, true) + ".",
             "Recover", "Discard", "Not Now", this,
             juce::ModalCallbackFunction::create ([this, found, pick] (int r)
@@ -504,7 +504,7 @@ public:
             }
             case 10502:   // Save as Template...
             {
-                auto* w = new juce::AlertWindow ("Save as Template", "Name for the template:", juce::MessageBoxIconType::NoIcon); w->addTextEditor ("n", app.projectFile.getFileNameWithoutExtension());
+                auto* w = new OdAlert ("Save as Template", "Name for the template:", juce::MessageBoxIconType::NoIcon); w->addTextEditor ("n", app.projectFile.getFileNameWithoutExtension());
                 w->addButton ("Save", 1, juce::KeyPress (juce::KeyPress::returnKey)); w->addButton ("Cancel", 0, juce::KeyPress (juce::KeyPress::escapeKey));
                 w->enterModalState (true, juce::ModalCallbackFunction::create ([this, w] (int res) { const auto n = juce::File::createLegalFileName (w->getTextEditorContents ("n").trim()); if (res == 1 && n.isNotEmpty()) { const auto keep = app.projectFile; const bool dirty = app.dirty; app.save (templatesDir().getChildFile (n + ".overdub")); app.projectFile = keep; app.dirty = dirty; app.refresh(); } }), true);
                 return true;
@@ -520,7 +520,7 @@ public:
             case 10504:   // Project Management > Rename...
             {
                 if (! app.projectFile.existsAsFile()) { AppState::showError ("Rename", "Save the project first."); return true; }
-                auto* w = new juce::AlertWindow ("Rename Project", {}, juce::MessageBoxIconType::NoIcon); w->addTextEditor ("n", app.projectFile.getFileNameWithoutExtension());
+                auto* w = new OdAlert ("Rename Project", {}, juce::MessageBoxIconType::NoIcon); w->addTextEditor ("n", app.projectFile.getFileNameWithoutExtension());
                 w->addButton ("Rename", 1, juce::KeyPress (juce::KeyPress::returnKey)); w->addButton ("Cancel", 0, juce::KeyPress (juce::KeyPress::escapeKey));
                 w->enterModalState (true, juce::ModalCallbackFunction::create ([this, w] (int res) { const auto n = juce::File::createLegalFileName (w->getTextEditorContents ("n").trim()); if (res == 1 && n.isNotEmpty() && n != app.projectFile.getFileNameWithoutExtension()) { auto dst = app.projectFile.getSiblingFile (n + app.projectFile.getFileExtension()); if (! dst.exists() && app.projectFile.moveFileTo (dst)) { app.projectFile = dst; app.addRecent (dst); app.refresh(); } } }), true);
                 return true;
@@ -553,7 +553,7 @@ public:
             case 10531: if (r != nullptr) app.locate (r->start + r->length); return true;
             case 10532:   // Go To Marker Number...
             {
-                auto* w = new juce::AlertWindow ("Go To Marker", "Marker number:", juce::MessageBoxIconType::NoIcon); w->addTextEditor ("n", "1");
+                auto* w = new OdAlert ("Go To Marker", "Marker number:", juce::MessageBoxIconType::NoIcon); w->addTextEditor ("n", "1");
                 w->addButton ("Go", 1, juce::KeyPress (juce::KeyPress::returnKey)); w->addButton ("Cancel", 0, juce::KeyPress (juce::KeyPress::escapeKey));
                 w->enterModalState (true, juce::ModalCallbackFunction::create ([this, w] (int res) { const int n = w->getTextEditorContents ("n").getIntValue(); if (res == 1 && n >= 1 && n <= (int) app.song.markers.size()) app.locate (app.song.markers[(size_t) (n - 1)].beat); }), true);
                 return true;
@@ -562,7 +562,7 @@ public:
             {
                 for (auto& mk : app.song.markers) if (std::abs (mk.beat - app.position()) < 0.01)
                 {
-                    const int mid = mk.id; auto* w = new juce::AlertWindow ("Rename Marker", {}, juce::MessageBoxIconType::NoIcon); w->addTextEditor ("n", mk.name);
+                    const int mid = mk.id; auto* w = new OdAlert ("Rename Marker", {}, juce::MessageBoxIconType::NoIcon); w->addTextEditor ("n", mk.name);
                     w->addButton ("OK", 1, juce::KeyPress (juce::KeyPress::returnKey)); w->addButton ("Cancel", 0, juce::KeyPress (juce::KeyPress::escapeKey));
                     w->enterModalState (true, juce::ModalCallbackFunction::create ([this, w, mid] (int res) { const auto n = w->getTextEditorContents ("n").trim(); if (res == 1 && n.isNotEmpty()) for (auto& m2 : app.song.markers) if (m2.id == mid) { app.begin(); m2.name = n; app.changed(); break; } }), true);
                     break;
@@ -1048,7 +1048,7 @@ public:
             case 10423:
                 if (auto* t = app.selectedTrack())
                 {
-                    const int tid = t->id; auto* w = new juce::AlertWindow ("Rename Track", {}, juce::MessageBoxIconType::NoIcon); w->addTextEditor ("name", t->name);
+                    const int tid = t->id; auto* w = new OdAlert ("Rename Track", {}, juce::MessageBoxIconType::NoIcon); w->addTextEditor ("name", t->name);
                     w->addButton ("OK", 1, juce::KeyPress (juce::KeyPress::returnKey)); w->addButton ("Cancel", 0, juce::KeyPress (juce::KeyPress::escapeKey));
                     w->enterModalState (true, juce::ModalCallbackFunction::create ([this, w, tid] (int res) { const auto n = w->getTextEditorContents ("name").trim(); if (res == 1 && n.isNotEmpty()) if (auto* tr = app.song.track (tid)) { app.begin(); tr->name = n; app.changed(); } }), true);
                 }
@@ -1060,7 +1060,7 @@ public:
             }
             case 10425:
             {
-                auto* w = new juce::AlertWindow ("Search and Select Track", "Part of the track's name:", juce::MessageBoxIconType::NoIcon); w->addTextEditor ("q", {});
+                auto* w = new OdAlert ("Search and Select Track", "Part of the track's name:", juce::MessageBoxIconType::NoIcon); w->addTextEditor ("q", {});
                 w->addButton ("Select", 1, juce::KeyPress (juce::KeyPress::returnKey)); w->addButton ("Cancel", 0, juce::KeyPress (juce::KeyPress::escapeKey));
                 w->enterModalState (true, juce::ModalCallbackFunction::create ([this, w] (int res) { const auto q = w->getTextEditorContents ("q").trim(); if (res == 1 && q.isNotEmpty()) for (auto& t : app.song.tracks) if (t.name.containsIgnoreCase (q)) { app.selTrack = t.id; app.refresh(); break; } }), true);
                 return true;
@@ -1403,7 +1403,7 @@ public:
         if (id == 10102) { app.begin(); for (auto& t : app.song.tracks) t.hidden = false; app.changed(); return; }
         if (id == 10103)
         {
-            auto* w = new juce::AlertWindow ("Go To Position", "A bar (5), a bar and beat (5.3), a bar, beat and sixteenth (5.3.2), or a time (1:30)", juce::MessageBoxIconType::NoIcon);
+            auto* w = new OdAlert ("Go To Position", "A bar (5), a bar and beat (5.3), a bar, beat and sixteenth (5.3.2), or a time (1:30)", juce::MessageBoxIconType::NoIcon);
             w->setLookAndFeel (&macLook());
             w->addTextEditor ("pos", juce::String (app.song.map().barAt (app.position()) + 1)); w->addButton ("Go", 1, juce::KeyPress (juce::KeyPress::returnKey)); w->addButton ("Cancel", 0, juce::KeyPress (juce::KeyPress::escapeKey));
             w->enterModalState (true, juce::ModalCallbackFunction::create ([this, w] (int res) { if (res == 1) { const double b = Ops::parsePosition (app.song, w->getTextEditorContents ("pos")); if (b >= 0) app.locate (b); else AppState::showError ("Go to position", "That position could not be read."); } delete w; }), false);
@@ -1437,14 +1437,14 @@ public:
         if (id == 9998)
         {
             if (r == nullptr) return;
-            const int rid = r->id; auto* w = new juce::AlertWindow ("Fit the tempo to the audio", "How many bars should this audio last?", juce::MessageBoxIconType::NoIcon);
+            const int rid = r->id; auto* w = new OdAlert ("Fit the tempo to the audio", "How many bars should this audio last?", juce::MessageBoxIconType::NoIcon);
             w->addTextEditor ("bars", "4"); w->addButton ("OK", 1, juce::KeyPress (juce::KeyPress::returnKey)); w->addButton ("Cancel", 0, juce::KeyPress (juce::KeyPress::escapeKey));
             w->enterModalState (true, juce::ModalCallbackFunction::create ([this, w, rid] (int res) { if (res == 1) if (! Ops::fitTempoToBars (app, rid, w->getTextEditorContents ("bars").getDoubleValue())) AppState::showError ("Could not set the tempo", "Enter a number of bars above zero."); delete w; }), false);
             return;
         }
         if (id == 10001)
         {
-            auto* w = new juce::AlertWindow ("Save an alternative", "Name this version of the project", juce::MessageBoxIconType::NoIcon);
+            auto* w = new OdAlert ("Save an alternative", "Name this version of the project", juce::MessageBoxIconType::NoIcon);
             w->addTextEditor ("name", "Alternative " + juce::String (Ops::alternativeNames (app).size() + 1)); w->addButton ("Save", 1, juce::KeyPress (juce::KeyPress::returnKey)); w->addButton ("Cancel", 0, juce::KeyPress (juce::KeyPress::escapeKey));
             w->enterModalState (true, juce::ModalCallbackFunction::create ([this, w] (int res) { if (res == 1 && w->getTextEditorContents ("name").trim().isNotEmpty()) Ops::saveAlternative (app, w->getTextEditorContents ("name").trim()); delete w; }), false);
             return;
@@ -1539,7 +1539,7 @@ public:
                 {
                     auto d = fc.getResult(); if (d == juce::File()) return;
                     const auto err = app.exportPackage (d.getChildFile ((app.projectFile.existsAsFile() ? app.projectFile.getFileNameWithoutExtension() : juce::String ("Untitled")) + " Package"));
-                    if (err.isEmpty()) juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::NoIcon, "Package written", "Stems, mix, MIDI file, DAWproject, REAPER project and README.txt are in the folder.");
+                    if (err.isEmpty()) OdAlert::showMessageBoxAsync (juce::MessageBoxIconType::NoIcon, "Package written", "Stems, mix, MIDI file, DAWproject, REAPER project and README.txt are in the folder.");
                     else AppState::showError ("Could not write the package", err);
                 });
                 break;
@@ -1547,7 +1547,7 @@ public:
             case 9: showExport(); break;
             case 80: showProjectInfo(); break;
             case 81: relinkMissing(); break;
-            case 82: if (auto plan = app.collectPlan(); plan.empty()) juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::NoIcon, "Nothing to collect", "All audio files are already in the project folder."); else (new CollectJob (app, plan))->launchThread(); break;
+            case 82: if (auto plan = app.collectPlan(); plan.empty()) OdAlert::showMessageBoxAsync (juce::MessageBoxIconType::NoIcon, "Nothing to collect", "All audio files are already in the project folder."); else (new CollectJob (app, plan))->launchThread(); break;
             case 83: archiveProject(); break;
             case 84: if (app.projectFile.existsAsFile()) ProjectTools::makeBackup (app.projectFile); break;
             case 10: app.undo(); break;
@@ -1617,7 +1617,7 @@ public:
             case 49: app.legatoNotes(); break;
             case 50: app.humanizeNotes(); break;
             case 51: app.showGlobal = ! app.showGlobal; app.refresh(); break;
-            case 52: if (app.captureRecording() == 0) juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::NoIcon, "Nothing to capture", "No notes were played on a software instrument track in the last minute (notes played while recording are already in the recording)."); break;
+            case 52: if (app.captureRecording() == 0) OdAlert::showMessageBoxAsync (juce::MessageBoxIconType::NoIcon, "Nothing to capture", "No notes were played on a software instrument track in the last minute (notes played while recording are already in the recording)."); break;
             case 90: app.begin(); app.song.punchOn = ! app.song.punchOn; if (app.song.punchOn && app.song.punchOut <= app.song.punchIn) { app.song.punchIn = app.song.cycleStart; app.song.punchOut = app.song.cycleEnd; } app.changed(); break;
             case 91: app.begin(); app.song.punchIn = app.song.cycleStart; app.song.punchOut = app.song.cycleEnd; app.changed(); break;
             case 92: if (auto* r = app.selectedRegion()) { app.begin(); app.song.punchIn = r->start; app.song.punchOut = r->start + r->length; app.changed(); } break;
@@ -1916,7 +1916,7 @@ public:
     void ifSafeToDiscard (std::function<void()> then)
     {
         if (! app.dirty || tests != nullptr) { then(); return; }
-        juce::AlertWindow::showYesNoCancelBox (juce::MessageBoxIconType::NoIcon, "Save changes?",
+        OdAlert::showYesNoCancelBox (juce::MessageBoxIconType::NoIcon, "Save changes?",
             "This project has changes that have not been saved.", "Save", "Don't Save", "Cancel", this,
             juce::ModalCallbackFunction::create ([this, then] (int r)
             {
@@ -2033,7 +2033,7 @@ private:
         juce::String list;
         for (size_t i = 0; i < m.stillMissing.size() && i < 8; ++i) list << "\n  " << juce::File (m.stillMissing[i]).getFileName();
         if (m.stillMissing.size() > 8) list << "\n  and " << juce::String ((int) m.stillMissing.size() - 8) << " more";
-        juce::AlertWindow::showOkCancelBox (juce::MessageBoxIconType::NoIcon, juce::String ((int) m.stillMissing.size()) + " audio files are missing",
+        OdAlert::showOkCancelBox (juce::MessageBoxIconType::NoIcon, juce::String ((int) m.stillMissing.size()) + " audio files are missing",
             "These files could not be found where the project expects them:" + list + "\n\nChoose a folder to search for them.", "Search a Folder...", "Later", this,
             juce::ModalCallbackFunction::create ([this] (int r) { if (r == 1) relinkMissing(); }));
     }
@@ -2046,7 +2046,7 @@ private:
             auto folder = fc.getResult();
             if (! folder.isDirectory()) return;
             const int n = app.relinkFrom (folder);
-            juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::NoIcon, "Relink finished",
+            OdAlert::showMessageBoxAsync (juce::MessageBoxIconType::NoIcon, "Relink finished",
                 juce::String (n) + " files were found." + (app.lastMedia.stillMissing.empty() ? juce::String() : "\n" + juce::String ((int) app.lastMedia.stillMissing.size()) + " are still missing."));
         });
     }
@@ -2114,7 +2114,7 @@ private:
         {
             juce::String report;
             if (app.importSession (f, report))
-                juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::NoIcon, "Imported " + f.getFileName(), report);
+                OdAlert::showMessageBoxAsync (juce::MessageBoxIconType::NoIcon, "Imported " + f.getFileName(), report);
             else AppState::showError ("Could not import " + f.getFileName(), report);
         });
     }
@@ -2229,8 +2229,8 @@ private:
             case 9807: if (r != nullptr) app.detectChordsFromRegion (r->id); break;
             case 9808: if (r != nullptr) app.setKeyFromRegion (r->id); break;
             case 9809: if (r != nullptr) app.separateRegion (r->id, 0); break;
-            case 9891: { juce::String rep; const bool ok = app.masterAssist (-14.0, rep); juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::NoIcon, ok ? "Mastering Assistant" : "Mastering Assistant", rep); break; }
-            case 9892: if (r != nullptr) { juce::String err; const int n = app.polyToMidi (r->id, err); juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::NoIcon, n >= 0 ? "Audio to MIDI" : "Could not convert", n >= 0 ? juce::String (n) + " notes were written to a new instrument track (\"" + r->name + " (MIDI)\"). They are an estimate: check them against the audio." : err); } break;
+            case 9891: { juce::String rep; const bool ok = app.masterAssist (-14.0, rep); OdAlert::showMessageBoxAsync (juce::MessageBoxIconType::NoIcon, ok ? "Mastering Assistant" : "Mastering Assistant", rep); break; }
+            case 9892: if (r != nullptr) { juce::String err; const int n = app.polyToMidi (r->id, err); OdAlert::showMessageBoxAsync (juce::MessageBoxIconType::NoIcon, n >= 0 ? "Audio to MIDI" : "Could not convert", n >= 0 ? juce::String (n) + " notes were written to a new instrument track (\"" + r->name + " (MIDI)\"). They are an estimate: check them against the audio." : err); } break;
             case 9900: case 9901: if (r != nullptr && app.onTunePitch) app.onTunePitch (r->id, id == 9901 ? 1 : 0); break;
             case 9897: if (r != nullptr) { const double b = app.smartTempoFromRegion (r->id); AppState::showError (b > 0 ? "Smart Tempo" : "Tempo not found", b > 0 ? "The song tempo is now " + juce::String (b, 1) + " bpm, and this audio follows it." : "No steady pulse was found in that audio."); } break;
             case 9898: { const int n = app.flexAllToSongTempo(); AppState::showError ("Smart Tempo", juce::String (n) + (n == 1 ? " audio region now follows" : " audio regions now follow") + " the song tempo."); break; }
@@ -2262,7 +2262,7 @@ private:
     }
     void confirmExport (const juce::String& what, const juce::String& limits, std::function<void()> go)
     {
-        juce::AlertWindow::showOkCancelBox (juce::MessageBoxIconType::NoIcon, "Export as " + what, limits + "\n\nContinue?", "Continue", "Cancel", this,
+        OdAlert::showOkCancelBox (juce::MessageBoxIconType::NoIcon, "Export as " + what, limits + "\n\nContinue?", "Continue", "Cancel", this,
                                             juce::ModalCallbackFunction::create ([go] (int r) { if (r == 1 && go) go(); }));
     }
     void exportPackageChooser() { menuItemSelected (9064, 0); }
@@ -2275,7 +2275,7 @@ private:
             if (f == juce::File()) return;
             f = f.withFileExtension (ext);
             const auto rep = app.exportSession (f, format);
-            if (rep.ok) juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::NoIcon, "Exported " + f.getFileName(), rep.text());
+            if (rep.ok) OdAlert::showMessageBoxAsync (juce::MessageBoxIconType::NoIcon, "Exported " + f.getFileName(), rep.text());
             else AppState::showError ("Could not export", rep.error);
         });
     }

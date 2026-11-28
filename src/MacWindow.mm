@@ -143,3 +143,22 @@ void overdubToolbarSet (void* h, const char* json)
     if ([obj isKindOfClass: [NSDictionary class]]) [((__bridge ODToolbar*) h) setState: (NSDictionary*) obj];
 }
 void overdubToolbarDestroy (void* h) { ODToolbar* bar = (__bridge ODToolbar*) h; bar.onAction = nil; CFRelease (h); }
+
+// ---- SwiftUI dialogs (src/swiftui/Dialogs.swift): described by JSON, reporting back through a callback ----
+void* overdubDialogCreate (const char* kind, const char* configJson, void (*cb) (void*, const char*, const char*), void* ctx)
+{
+    NSData* data = [NSData dataWithBytes: configJson length: strlen (configJson)];
+    id obj = [NSJSONSerialization JSONObjectWithData: data options: 0 error: nil];
+    NSDictionary* cfg = [obj isKindOfClass: [NSDictionary class]] ? (NSDictionary*) obj : @{};
+    ODDialog* d = [[ODDialog alloc] initWithKind: [NSString stringWithUTF8String: kind] config: cfg];
+    d.onEvent = ^(NSString* name, NSString* json) { cb (ctx, name.UTF8String, json.UTF8String); };
+    return (void*) CFBridgingRetain (d);
+}
+void* overdubDialogView (void* h) { return (__bridge void*) ((__bridge ODDialog*) h).view; }
+void overdubDialogUpdate (void* h, const char* json)
+{
+    NSData* data = [NSData dataWithBytes: json length: strlen (json)];
+    id obj = [NSJSONSerialization JSONObjectWithData: data options: 0 error: nil];
+    if ([obj isKindOfClass: [NSDictionary class]]) [((__bridge ODDialog*) h) update: (NSDictionary*) obj];
+}
+void overdubDialogDestroy (void* h) { ODDialog* d = (__bridge ODDialog*) h; d.onEvent = nil; CFRelease (h); }

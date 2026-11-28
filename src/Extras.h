@@ -303,7 +303,7 @@ public:
     void threadComplete (bool cancelled) override
     {
         app.endBounce (from);
-        if (ok) juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::NoIcon, "Bounce finished",
+        if (ok) OdAlert::showMessageBoxAsync (juce::MessageBoxIconType::NoIcon, "Bounce finished",
                                                         "Saved " + file.getFullPathName() + (options.stems ? "\n\nThe stems are in the same folder." : ""));
         else if (! cancelled) AppState::showError ("Bounce failed", "The file could not be written.");
         delete this;
@@ -437,7 +437,7 @@ public:
         std::vector<std::pair<juce::File, juce::File>> done;
         for (auto& p : plan) if (p.second.existsAsFile()) done.push_back (p);
         if (! done.empty()) app.finishCollect (done);
-        juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::NoIcon, "Media collected", juce::String (copied) + " audio files are now inside the project folder.");
+        OdAlert::showMessageBoxAsync (juce::MessageBoxIconType::NoIcon, "Media collected", juce::String (copied) + " audio files are now inside the project folder.");
         delete this;
     }
 private:
@@ -452,7 +452,7 @@ public:
     void run() override { ok = ProjectTools::writeArchive (song, name, zip, [this] (double p) { setProgress (p); return ! threadShouldExit(); }); }
     void threadComplete (bool cancelled) override
     {
-        if (ok) juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::NoIcon, "Archive saved", zip.getFullPathName());
+        if (ok) OdAlert::showMessageBoxAsync (juce::MessageBoxIconType::NoIcon, "Archive saved", zip.getFullPathName());
         else if (! cancelled) AppState::showError ("Archive failed", "The archive could not be written.");
         delete this;
     }
@@ -543,9 +543,18 @@ public:
         current = juce::jlimit (0, (int) pages.size() - 1, current);
         show();
         setSize (1000, 540);
+       #if JUCE_MAC
+        if (SwiftDialog::enabled())          // the icon tab strip is SwiftUI
+        {
+            auto* o = new juce::DynamicObject(); juce::var cfg (o); juce::Array<juce::var> n, y; for (auto& t : names) n.add (t); for (auto& t : symbols) y.add (t);
+            o->setProperty ("names", n); o->setProperty ("symbols", y); o->setProperty ("current", current);
+            tabs = std::make_unique<SwiftDialog> ("tabs", cfg); addAndMakeVisible (*tabs); tabs->setBounds (0, 0, getWidth(), barH);
+            tabs->onEvent = [this] (const juce::String& name, const juce::var& v) { if (name == "tab") { current = juce::jlimit (0, (int) pages.size() - 1, (int) v["i"]); show(); } };
+        }
+       #endif
     }
     ~SettingsPane() override { setLookAndFeel (nullptr); }
-    void resized() override { for (auto* p : pages) p->setBounds (getLocalBounds().withTrimmedTop (barH)); }
+    void resized() override { for (auto* p : pages) p->setBounds (getLocalBounds().withTrimmedTop (barH)); if (tabs != nullptr) tabs->setBounds (0, 0, getWidth(), barH); }
     void paint (juce::Graphics& g) override
     {
         g.fillAll (MacUI::window());
@@ -566,7 +575,7 @@ public:
     void mouseDown (const juce::MouseEvent& e) override { for (size_t i = 0; i < pages.size(); ++i) if (tabRect ((int) i).contains (e.getPosition())) { current = (int) i; show(); repaint(); } }
 private:
     static constexpr int barH = 80;
-    MacLook mac; int current = 0;
+    MacLook mac; int current = 0; std::unique_ptr<SwiftDialog> tabs;
     juce::OwnedArray<juce::Component> pages; juce::StringArray names, symbols;
     void add (const juce::String& n, const juce::String& sym, juce::Component* c) { names.add (n); symbols.add (sym); pages.add (c); addChildComponent (c); }
     void show() { for (int i = 0; i < pages.size(); ++i) pages[i]->setVisible (i == current); resized(); }

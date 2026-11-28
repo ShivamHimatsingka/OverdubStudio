@@ -1,5 +1,6 @@
 #pragma once
 // A small settings window built from rows (switches, choices, text, numbers, buttons), used by the many dialogs Logic has in its menus.
+#include "SwiftDialog.h"
 #include <juce_gui_basics/juce_gui_basics.h>
 #include "NativeMenu.h"
 
@@ -45,9 +46,43 @@ public:
             c->h = h; y += h + 8;
         }
         total = y + 10; setSize (width, total);
+        startSwift();
     }
+   #if JUCE_MAC
+    std::unique_ptr<SwiftDialog> sw;
+    /** The SwiftUI form (src/swiftui/Dialogs.swift): the same rows, drawn in the dark dialog look. */
+    void startSwift()
+    {
+        if (! SwiftDialog::enabled()) return;
+        auto* o = new juce::DynamicObject(); juce::var cfg (o); juce::Array<juce::var> jr;
+        for (auto& row : rows)
+        {
+            auto* r = new juce::DynamicObject(); static const char* const kinds[] = { "toggle", "choice", "text", "number", "button", "info", "heading" };
+            r->setProperty ("kind", kinds[(int) row.kind]); r->setProperty ("label", row.label);
+            juce::Array<juce::var> opts; for (auto& x : row.options) opts.add (x); r->setProperty ("options", opts);
+            if (row.getB) r->setProperty ("b", row.getB()); if (row.getI) r->setProperty ("i", row.getI()); if (row.getS) r->setProperty ("s", row.getS());
+            jr.add (juce::var (r));
+        }
+        o->setProperty ("rows", jr);
+        sw = std::make_unique<SwiftDialog> ("form", cfg); addAndMakeVisible (*sw);
+        sw->onEvent = [this] (const juce::String& name, const juce::var& v)
+        {
+            const int i = (int) v["i"]; if (i < 0 || i >= (int) rows.size()) return; auto& row = rows[(size_t) i];
+            if (name == "setB" && row.setB) row.setB ((bool) v["v"]);
+            else if (name == "setI" && row.setI) row.setI (juce::jlimit ((int) row.lo, (int) row.hi, (int) v["v"]));
+            else if (name == "setS" && row.setS) row.setS (v["v"].toString());
+            else if (name == "action" && row.action) row.action();
+        };
+    }
+   #else
+    void startSwift() {}
+   #endif
+
     void resized() override
     {
+       #if JUCE_MAC
+        if (sw != nullptr) { for (auto* c : ctl) if (c->comp != nullptr) c->comp->setVisible (false); sw->setBounds (getLocalBounds()); return; }
+       #endif
         for (auto* c : ctl)
         {
             if (c->comp == nullptr) continue;
@@ -75,7 +110,7 @@ class FormWindow : public juce::DocumentWindow
 {
 public:
     FormWindow (const juce::String& title, std::vector<FormRow> rows, int width = 460)
-        : juce::DocumentWindow (title, juce::Colour (0xffececec), juce::DocumentWindow::closeButton | juce::DocumentWindow::minimiseButton)
+        : juce::DocumentWindow (title, juce::Colour (0xff292d30), juce::DocumentWindow::closeButton | juce::DocumentWindow::minimiseButton)
     {
         setUsingNativeTitleBar (true); setContentOwned (new FormPanel (std::move (rows), width), true); centreWithSize (getWidth(), getHeight()); setResizable (false, false); setVisible (true);
     }
