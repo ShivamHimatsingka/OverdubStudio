@@ -300,7 +300,7 @@ public:
         setDefaultSansSerifTypefaceName (".AppleSystemUIFont");
         setColour (juce::ResizableWindow::backgroundColourId, Theme::bg);
         setColour (juce::TextButton::buttonColourId, Theme::fillSoft());
-        setColour (juce::TextButton::buttonOnColourId, Theme::accent);
+        setColour (juce::TextButton::buttonOnColourId, juce::Colour (0xff4a4a4a));
         setColour (juce::TextButton::textColourOffId, Theme::text);
         setColour (juce::TextButton::textColourOnId, juce::Colours::white);
         setColour (juce::ToggleButton::textColourId, Theme::text);
@@ -363,13 +363,13 @@ public:
         {
             const bool cl = (edges & juce::Button::ConnectedOnLeft) != 0, cr = (edges & juce::Button::ConnectedOnRight) != 0;
             juce::Path p; p.addRoundedRectangle (r.getX(), r.getY(), r.getWidth(), r.getHeight(), 6.0f, 6.0f, ! cl, ! cr, ! cl, ! cr);
-            g.setColour (on ? Theme::accent : juce::Colours::white.withAlpha (over ? 0.13f : 0.075f)); g.fillPath (p);
+            g.setColour (on ? juce::Colour (0xff4f4f4f) : juce::Colour (over ? 0xff414141 : 0xff373737)); g.fillPath (p);
             if (cl) { g.setColour (juce::Colours::black.withAlpha (0.35f)); g.fillRect (r.getX(), r.getY() + 3.0f, 1.0f, r.getHeight() - 6.0f); }
             return;
         }
         if (! on && ! primary)
         {
-            Theme::drawGlass (g, r, radius, over);
+            g.setColour (juce::Colour (over ? 0xff414141 : 0xff373737)); g.fillRoundedRectangle (r, juce::jmin (radius, 5.5f));
             if (down) { g.setColour (juce::Colours::black.withAlpha (0.25f)); g.fillRoundedRectangle (r, radius); }
             if (! b.isEnabled()) { g.setColour (Theme::bg.withAlpha (0.5f)); g.fillRoundedRectangle (r, radius); }
             return;

@@ -140,11 +140,16 @@ public:
         {
             const auto path = args.fromFirstOccurrenceOf ("--openproject", false, false).trim().unquoted().upToFirstOccurrenceOf (" --", false, false).unquoted();
             const int pane = args.contains ("--pane") ? args.fromFirstOccurrenceOf ("--pane", false, false).trim().getIntValue() : -1;
-            juce::MessageManager::callAsync ([this, path, pane]
+            const int lowerH = args.contains ("--lower") ? args.fromFirstOccurrenceOf ("--lower", false, false).trim().getIntValue() : 0;
+            const bool select = args.contains ("--select");
+            juce::MessageManager::callAsync ([this, path, pane, lowerH, select, args]
             {
                 juce::File f (path); juce::String rep;
                 if (f.hasFileExtension ("overdub")) openFile (f); else app.importSession (f, rep);
                 if (pane >= 0 && pane <= 8) app.bottom = (BottomPane) pane;
+                if (lowerH > 0) app.uiLowerH = lowerH;
+                if (args.contains ("--wide")) { app.song.pset ("lcdWide", true); control.resized(); control.repaint(); }
+                if (select) for (size_t i = app.song.tracks.size(); i-- > 0;) if (! app.song.tracks[i].regions.empty() && ! app.song.tracks[i].regions[0].notes.empty()) { app.selTrack = app.song.tracks[i].id; app.selRegion = app.editRegion = app.song.tracks[i].regions[0].id; break; }
                 app.refresh(); syncAll(); resized();
             });
         }

@@ -454,16 +454,15 @@ public:
             // icon: a solid rounded tile in the track colour with the glyph in dark grey
             if (! rows.icon.isEmpty())
             {
-                auto ic = rows.icon.withSizeKeepingCentre (29, 21).toFloat();
-                g.setColour (tc.brighter (0.05f)); g.fillRoundedRectangle (ic, 3.5f);
-                TrackHeaders::paintKindIcon (g, *t, ic.withSizeKeepingCentre (15.0f, 15.0f), juce::Colour (0x99202020), false);
+                auto ic = rows.icon.withSizeKeepingCentre (29, 21).toFloat();          // Logic Pro 13: the picture in the track colour, no tile
+                TrackHeaders::paintKindIcon (g, *t, ic.withSizeKeepingCentre (26.0f, 20.0f), tc.brighter (0.15f), false);
             }
         }
         else if (master)
         {
             emptySlot (rows.group);
             bevel (rows.automation, AppState::autoModeName (1), juce::Colour (0xff676767), juce::Colour (0xff86e08a));
-            if (! rows.icon.isEmpty()) { auto ic = rows.icon.withSizeKeepingCentre (29, 21).toFloat(); g.setColour (juce::Colour (0xff9a6af0)); g.fillRoundedRectangle (ic, 3.5f); }
+            if (! rows.icon.isEmpty()) { auto ic = rows.icon.withSizeKeepingCentre (29, 21).toFloat(); g.setColour (juce::Colour (0xff9a6af0)); g.fillRoundedRectangle (ic.withSizeKeepingCentre (20.0f, 20.0f), 5.0f); }
         }
 
         // level boxes
@@ -1093,7 +1092,7 @@ public:
             if (! r.isEmpty()) g.drawText (text, 0, r.getY(), getWidth() - 14, r.getHeight(), juce::Justification::centredRight);
         };
         label (rows.setting, "Setting"); label (rows.gr, "Gain Reduction"); label (rows.eq, "EQ"); label (rows.midi, "MIDI FX"); label (rows.input, "Input"); label (rows.fx.withHeight (17), "Audio FX");
-        label (rows.sends.withHeight (17), "Sends"); label (rows.output, "Output"); label (rows.group, "Group"); label (rows.automation, "Automation"); label (rows.pan, "Pan"); label (rows.db, "dB");
+        label (rows.sends.withHeight (17), "Sends"); label (rows.output, "Output"); label (rows.group, "Group"); label (rows.automation, "Automation"); label (rows.icon, "Track Icon"); label (rows.pan, "Pan"); label (rows.db, "dB"); label (rows.ms, "Mute / Solo"); label (rows.name, "Name");
         // the dB scale of the first strip continues out into the label column
         const float gt = (float) rows.fader.getY() + 1.0f, gb = (float) rows.fader.getBottom() - 1.0f, gh = gb - gt;
         g.setFont (Theme::font (7.5f));
@@ -1152,12 +1151,11 @@ public:
         g.fillAll (Theme::panel2.darker (0.1f));
         g.setColour (Theme::line); g.fillRect (0, getHeight() - 1, getWidth(), 1);
         g.setColour (Theme::dim); g.setFont (Theme::font (13.5f)); g.drawText ("Sends on Faders:", sendsLabel, juce::Justification::centredRight);
-        Theme::drawGlass (g, seg.toFloat(), 8.0f);
         const char* vn[3] = { "Single", "Tracks", "All" };
         for (int i = 0; i < 3; ++i)
         {
             auto c = juce::Rectangle<int> (seg.getX() + i * seg.getWidth() / 3, seg.getY(), seg.getWidth() / 3, seg.getHeight());
-            if (view == i) { g.setColour (Theme::accent); g.fillRoundedRectangle (c.toFloat().reduced (2.0f), 6.0f); }
+            if (view == i) { g.setColour (juce::Colour (0xff454545)); g.fillRoundedRectangle (c.toFloat().reduced (2.0f), 6.0f); }
             g.setColour (view == i ? juce::Colours::white : Theme::dim); g.setFont (Theme::font (13.0f)); g.drawText (vn[i], c, juce::Justification::centred);
         }
         const char* fn[4] = { "Audio", "Inst", "Bus", "Master" };

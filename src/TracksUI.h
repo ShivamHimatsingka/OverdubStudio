@@ -63,6 +63,7 @@ public:
         lib.setOn (app.showLibrary); insp.setOn (app.showInspector);
         undoB.setEnabledLook (app.canUndo()); redoB.setEnabledLook (app.canRedo());
         edit.setOn (app.bottom != BottomPane::none && app.bottom != BottomPane::mixer); mix.setOn (app.bottom == BottomPane::mixer);
+        stop.setVisible (app.isPlaying()); home.setVisible (! app.isPlaying());          // Logic Pro 13: the first transport button is Stop while playing and Go to Beginning while stopped
         play.setOn (app.isPlaying()); rec.setOn (app.recording); cycle.setOn (app.song.cycleOn);
         metro.setOn (app.song.metronome); count.setOn (app.song.countIn);
         master.setValue (Theme::gainToPos (app.song.master), juce::dontSendNotification);
@@ -86,13 +87,13 @@ public:
             for (auto* b : bs) { b->setBounds (bx, cap.getY() + 1, bw, gh - 2); bx += bw; }
             return cap.getRight();
         };
-        for (auto* b : { &pauseB, &home, &undoB, &redoB, &screensB, &fullB, &loopB }) b->setBounds (0, 0, 0, 0);
+        for (auto* b : { &pauseB, &undoB, &redoB, &screensB, &fullB, &loopB }) b->setBounds (0, 0, 0, 0);
         int x = 8;
         x = group (x, { &lib, &insp, &helpB, &importB }, 40) + 10;
         x = group (x, { &smartB, &mix, &edit }, 40) + 10;
-        const int lcdW = wideLcd ? 549 : 264, lcdX = juce::jmax (x + 6 * 38 + 24, (W - lcdW) / 2);
+        const int lcdW = wideLcd ? 667 : 264, lcdX = juce::jmax (x + 6 * 38 + 24, (W - lcdW) / 2);
         // transport capsule ends 10 pt before the display
-        { const int tw = 6 * 44; group (lcdX - 14 - tw, { &stop, &play, &rec, &capB, &replB, &cycle }, 44, false); }
+        { const int tw = 6 * 44; group (lcdX - 14 - tw, { &stop, &play, &rec, &capB, &replB, &cycle }, 44, false); home.setBounds (stop.getBounds()); }
         lcd = juce::Rectangle<int> (lcdX, titleH + (barH - 48) / 2, lcdW, 48);
         // right of the display: Clear / Tuner / Solo capsule, then the purple count-in and metronome pill
         { int rx = lcd.getRight() + 34; rx = group (rx, { &clrB, &tunB, &solB }, 40) + 10; count.setBounds (rx + 2, cy - 14, 32, 28); metro.setBounds (rx + 36, cy - 14, 32, 28); caps.push_back ({ rx, cy - gh / 2, 72, gh }); }
@@ -198,7 +199,7 @@ public:
         auto text = [&g] (juce::Rectangle<int> c, const juce::String& t, float size, juce::Colour col, bool bold = false) { g.setColour (col); g.setFont (Theme::mono (size, bold)); g.drawText (t, c, juce::Justification::centred, false); };
         auto sans = [&g] (juce::Rectangle<int> c, const juce::String& t, float size, juce::Colour col) { g.setColour (col); g.setFont (Theme::font (size)); g.drawText (t, c, juce::Justification::centred, false); };
         const int x0 = lcd.getX(), y0 = lcd.getY();
-        const int cw[] = { 148, 65, 101, 71, 62 };
+        const int cw[] = { 148, 118, 65, 101, 71, 62 };
         int cx = x0;
         auto col = [&] (int i) { juce::Rectangle<int> c (cx, y0, cw[i], lcd.getHeight()); cx += cw[i]; return c; };
         // 1: time in hours:minutes:seconds:frames, and the bar position with dimmed leading zeros
@@ -217,20 +218,27 @@ public:
         }
         auto divider = [&] (int x) { g.setColour (juce::Colour (0xff3a3d49)); g.fillRect (x, y0 + 3, 1, lcd.getHeight() - 6); };
         divider (cx);
-        { auto c = col (1); sans (c.withTrimmedBottom (24).withTrimmedTop (2), "44.1", 19.0f, ink); sans (c.withTrimmedTop (24), "256", 17.0f, ink); }
+        {   // the cycle locators in their dim bar format, as Logic shows them next to the position
+            auto c = col (1);
+            auto fmt = [&] (double b) { const int bi = tm.barAt (b); const double u = tm.unitAt (b), ib = b - tm.barStart (bi); const int be = (int) (ib / u + 1.0e-9) + 1; const double inb = ib - (be - 1) * u;
+                                       return juce::String (bi + 1).paddedLeft ('0', 4) + "  " + juce::String (be) + "  " + juce::String ((int) (inb / 0.25 + 1.0e-9) + 1) + "  " + juce::String ((int) (std::fmod (inb, 0.25) / 0.25 * 240.0) + 1).paddedLeft ('0', 3); };
+            sans (c.withTrimmedBottom (24).withTrimmedTop (2), fmt (s.cycleStart), 17.0f, dimInk); sans (c.withTrimmedTop (24), fmt (s.cycleEnd), 17.0f, dimInk);
+        }
+        divider (cx);
+        { auto c = col (2); sans (c.withTrimmedBottom (24).withTrimmedTop (2), "44.1", 19.0f, ink); sans (c.withTrimmedTop (24), "256", 17.0f, ink); }
         divider (cx);
         {
-            auto c = col (2); tempoRect = c;
+            auto c = col (3); tempoRect = c;
             sans (c.withTrimmedBottom (24).withTrimmedTop (2), juce::String (tm.bpmAtBeat (p), 4), 19.0f, ink); sans (c.withTrimmedTop (24), "Keep Tempo", 17.0f, ink);
         }
         divider (cx);
         {
-            auto c = col (3); sigRect = c;
+            auto c = col (4); sigRect = c;
             sans (c.withTrimmedBottom (24).withTrimmedTop (2), juce::String (tm.numAt (p)) + "/" + juce::String (tm.denAt (p)), 19.0f, ink); sans (c.withTrimmedTop (24), "/16", 17.0f, ink);
         }
         divider (cx);
         {
-            auto c = col (4); keyRect = c;
+            auto c = col (5); keyRect = c;
             sans (c.withTrimmedBottom (24).withTrimmedTop (2), juce::String (Chords::noteNames[s.key]) + (s.minor ? "min" : "maj"), 19.0f, ink); sans (c.withTrimmedTop (24), juce::String (s.bars), 17.0f, ink);
         }
         divider (cx);

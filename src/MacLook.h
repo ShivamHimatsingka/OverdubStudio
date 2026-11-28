@@ -43,6 +43,7 @@ public:
     MacLook()
     {
         setColour (juce::TextButton::buttonColourId, juce::Colour (0xff393d40).withAlpha (0.99f));
+        setColour (juce::TextButton::buttonOnColourId, juce::Colour (0xff55595d).withAlpha (0.99f));
         setColour (juce::AlertWindow::backgroundColourId, MacUI::sheet()); setColour (juce::AlertWindow::textColourId, MacUI::text()); setColour (juce::AlertWindow::outlineColourId, MacUI::border());
         setColour (juce::ComboBox::textColourId, MacUI::text());
         setColour (juce::Label::textColourId, MacUI::text());
@@ -107,7 +108,7 @@ public:
             return;
         }
         
-        g.setColour (down ? juce::Colour (0xff2c2f31) : juce::Colour (0xff393d40)); g.fillRoundedRectangle (r, 6.0f);
+        g.setColour (down ? juce::Colour (0xff2c2f31) : b.getToggleState() ? juce::Colour (0xff55595d) : juce::Colour (0xff393d40)); g.fillRoundedRectangle (r, 6.0f);
         g.setColour (MacUI::border()); g.drawRoundedRectangle (r, 6.0f, 1.0f);
     }
     void drawButtonText (juce::Graphics& g, juce::TextButton& b, bool, bool) override
