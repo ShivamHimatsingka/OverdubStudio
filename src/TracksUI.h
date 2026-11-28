@@ -12,6 +12,10 @@ void* overdubControlBarCreate (void (*cb) (void*, int, double), void* ctx);
 void* overdubControlBarView (void* handle);
 void overdubControlBarSet (void* handle, const char* json);
 void overdubControlBarDestroy (void* handle);
+void* overdubToolbarCreate (void (*cb) (void*, int, double), void* ctx);
+void* overdubToolbarView (void* handle);
+void overdubToolbarSet (void* handle, const char* json);
+void overdubToolbarDestroy (void* handle);
 #endif
 
 class ControlBar : public juce::Component, private juce::Timer
@@ -2173,6 +2177,7 @@ public:
         };
         status.setFont (Theme::font (11.0f)); status.setColour (juce::Label::textColourId, Theme::dim);
         startTimerHz (30);
+        startSwiftToolbar();
     }
 
     void sync()
@@ -2219,6 +2224,9 @@ public:
         tools.setBounds (bar.removeFromRight (ToolStrip::widthFor()).withY (by - 2).withHeight (bh + 4)); bar.removeFromRight (10);
         tools.setVisible (app.showToolbar); dragBox.setVisible (app.showToolbar && (bool) app.song.pget ("tbSnap", true)); snapBox.setVisible (app.showToolbar && (bool) app.song.pget ("tbSnap", true)); snapPower.setVisible (snapBox.isVisible()); flexBtn.setVisible (app.showToolbar && (bool) app.song.pget ("tbFlex", true));
         status.setBounds (bar);
+       #if JUCE_MAC
+        if (swiftTb != nullptr) { swiftTbView.setBounds (0, 0, getWidth(), 40); swiftTbView.setVisible (app.showToolbar); hideLegacyToolbar(); }
+       #endif
         auto top = r.removeFromTop (ruler.wantedHeight());
         corner = top.removeFromLeft (Layout::headerW);
         ruler.setBounds (top);
@@ -2267,6 +2275,61 @@ private:
     juce::Slider heightSlider;
     Divider headerDiv { true };
     juce::Rectangle<int> snapLabel, dragLabel; SnapPower snapPower; int lastSnap = 0;
+
+   #if JUCE_MAC
+    // ---- the SwiftUI toolbar (src/swiftui/ToolbarView.swift), used by the real app ----
+    void* swiftTb = nullptr; juce::NSViewComponent swiftTbView; juce::String lastTbState;
+    static void tbTrampoline (void* ctx, int id, double v)
+    {
+        juce::MessageManager::callAsync ([safe = juce::Component::SafePointer<TracksView> ((TracksView*) ctx), id, v] { if (safe != nullptr) safe->tbAction (id, v); });
+    }
+    void startSwiftToolbar()
+    {
+        if (! ControlBar::useSwiftUI()) return;
+        swiftTb = overdubToolbarCreate (&TracksView::tbTrampoline, this);
+        swiftTbView.setView (overdubToolbarView (swiftTb));
+        addAndMakeVisible (swiftTbView);
+        hideLegacyToolbar();
+    }
+    void hideLegacyToolbar() { for (auto* c : std::initializer_list<juce::Component*> { &autoBtn, &flexBtn, &tools, &snapPower, &snapBox, &dragBox, &zoom, &heightSlider, &menus }) c->setVisible (false); }
+    void tbAction (int id, double v)
+    {
+        if (id >= 100 && id <= 102)
+        {
+            static const int xs[3] = { 52, 110, 204 }, ws[3] = { 57, 93, 63 };
+            if (onMenu) onMenu (id == 100 ? 1 : id == 101 ? 3 : 6, localAreaToGlobal (juce::Rectangle<int> (xs[id - 100], 8, ws[id - 100], 24)));
+        }
+        else if (id == 110) { if (autoBtn.onClick) autoBtn.onClick(); }
+        else if (id == 111) { if (flexBtn.onClick) flexBtn.onClick(); }
+        else if (id >= 120 && id <= 126) { tools.setTool (id - 120); if (tools.onTool) tools.onTool (id - 120); }
+        else if (id >= 140 && id <= 146) tools.altTool = id - 140;
+        else if (id == 150) { app.rippleMode = ! app.rippleMode; tools.setRipple (app.rippleMode); }
+        else if (id == 160) { if (snapPower.onClick) snapPower.onClick(); }
+        else if (id >= 161 && id <= 164) { app.snapMode = id - 161; snapBox.setSelectedId (app.snapMode + 1, juce::dontSendNotification); snapPower.on = app.snapMode != 3; }
+        else if (id == 170 || id == 171) { app.begin(); app.song.autoCrossfade = id == 170; app.changed(); dragBox.setSelectedId (app.song.autoCrossfade ? 1 : 2, juce::dontSendNotification); }
+        else if (id == 180) zoom.setValue (zoom.proportionOfLengthToValue (v));
+        else if (id == 181) heightSlider.setValue (heightSlider.proportionOfLengthToValue (v));
+    }
+    void pushSwiftToolbar()
+    {
+        if (swiftTb == nullptr) return;
+        auto* o = new juce::DynamicObject(); juce::var v (o);
+        o->setProperty ("tool", app.arrTool); o->setProperty ("alt", tools.altTool); o->setProperty ("ripple", app.rippleMode);
+        o->setProperty ("snap", app.snapMode); o->setProperty ("snapOn", app.snapMode != 3); o->setProperty ("drag", app.song.autoCrossfade ? 0 : 1);
+        o->setProperty ("zoom", zoom.valueToProportionOfLength (zoom.getValue())); o->setProperty ("height", heightSlider.valueToProportionOfLength (heightSlider.getValue()));
+        o->setProperty ("auto", app.showAutomation); o->setProperty ("flex", app.showFlexTime);
+        const auto json = juce::JSON::toString (v, true);
+        if (json == lastTbState) return;
+        lastTbState = json; overdubToolbarSet (swiftTb, json.toRawUTF8());
+    }
+  public:
+    ~TracksView() override { swiftTbView.setView (nullptr); if (swiftTb != nullptr) overdubToolbarDestroy (swiftTb); }
+  private:
+   #else
+    void startSwiftToolbar() {}
+    void pushSwiftToolbar() {}
+    void hideLegacyToolbar() {}
+   #endif
     OverdubCombo snapBox, dragBox; juce::Slider zoom; juce::Label status;
     juce::Rectangle<int> corner;
     int lastX = -1;
@@ -2298,6 +2361,7 @@ private:
     void timerCallback() override
     {
         headers.repaintMeters();
+        pushSwiftToolbar();
         const int x = (int) (app.position() * ppb);
         if (x != lastX)
         {

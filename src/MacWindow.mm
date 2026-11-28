@@ -127,3 +127,19 @@ void overdubControlBarDestroy (void* h)
 {
     ODControlBar* bar = (__bridge ODControlBar*) h; bar.onAction = nil; CFRelease (h);
 }
+
+// ---- the SwiftUI tracks toolbar (src/swiftui/ToolbarView.swift) ----
+void* overdubToolbarCreate (void (*cb) (void*, int, double), void* ctx)
+{
+    ODToolbar* bar = [[ODToolbar alloc] init];
+    bar.onAction = ^(NSInteger id, double v) { cb (ctx, (int) id, v); };
+    return (void*) CFBridgingRetain (bar);
+}
+void* overdubToolbarView (void* h) { return (__bridge void*) ((__bridge ODToolbar*) h).view; }
+void overdubToolbarSet (void* h, const char* json)
+{
+    NSData* data = [NSData dataWithBytes: json length: strlen (json)];
+    id obj = [NSJSONSerialization JSONObjectWithData: data options: 0 error: nil];
+    if ([obj isKindOfClass: [NSDictionary class]]) [((__bridge ODToolbar*) h) setState: (NSDictionary*) obj];
+}
+void overdubToolbarDestroy (void* h) { ODToolbar* bar = (__bridge ODToolbar*) h; bar.onAction = nil; CFRelease (h); }
