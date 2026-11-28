@@ -1,5 +1,12 @@
 # Overdub Studio
 
+![Tracks and piano roll](docs/tracks-and-piano-roll.png)
+
+| Mixer | Project chooser |
+|---|---|
+| ![Mixer](docs/mixer.png) | ![Project chooser](docs/project-chooser.png) |
+
+
 A free digital audio workstation for macOS, written in C++ with JUCE. It hosts Audio Unit and VST3
 plug-ins, records and edits audio and MIDI, and opens sessions from other DAWs.
 
