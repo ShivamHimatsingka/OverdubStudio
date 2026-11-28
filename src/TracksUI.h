@@ -8,6 +8,10 @@
 // ============================================================================
 #if JUCE_MAC
 void overdubToggleFullScreen (void* nsView);
+void* overdubControlBarCreate (void (*cb) (void*, int, double), void* ctx);
+void* overdubControlBarView (void* handle);
+void overdubControlBarSet (void* handle, const char* json);
+void overdubControlBarDestroy (void* handle);
 #endif
 
 class ControlBar : public juce::Component, private juce::Timer
@@ -56,14 +60,21 @@ public:
         Theme::noFocus (master);
         addAndMakeVisible (master);
         startTimerHz (30);
+        startSwiftUI();
     }
 
+   #if JUCE_MAC
+    ~ControlBar() override { swiftView.setView (nullptr); if (swiftBar != nullptr) overdubControlBarDestroy (swiftBar); }
+   #endif
     void sync()
     {
         lib.setOn (app.showLibrary); insp.setOn (app.showInspector);
         undoB.setEnabledLook (app.canUndo()); redoB.setEnabledLook (app.canRedo());
         edit.setOn (app.bottom != BottomPane::none && app.bottom != BottomPane::mixer); mix.setOn (app.bottom == BottomPane::mixer);
         stop.setVisible (app.isPlaying()); home.setVisible (! app.isPlaying());          // Logic Pro 13: the first transport button is Stop while playing and Go to Beginning while stopped
+       #if JUCE_MAC
+        if (swiftBar != nullptr) hideLegacy();
+       #endif
         play.setOn (app.isPlaying()); rec.setOn (app.recording); cycle.setOn (app.song.cycleOn);
         metro.setOn (app.song.metronome); count.setOn (app.song.countIn);
         master.setValue (Theme::gainToPos (app.song.master), juce::dontSendNotification);
@@ -91,7 +102,7 @@ public:
         int x = 8;
         x = group (x, { &lib, &insp, &helpB, &importB }, 40) + 10;
         x = group (x, { &smartB, &mix, &edit }, 40) + 10;
-        const int lcdW = wideLcd ? 667 : 264, lcdX = juce::jmax (x + 6 * 38 + 24, (W - lcdW) / 2);
+        const int lcdW = wideLcd ? 667 : 264, lcdX = juce::jmax (x + 6 * 44 + 14, (W - lcdW) / 2);
         // transport capsule ends 10 pt before the display
         { const int tw = 6 * 44; group (lcdX - 14 - tw, { &stop, &play, &rec, &capB, &replB, &cycle }, 44, false); home.setBounds (stop.getBounds()); }
         lcd = juce::Rectangle<int> (lcdX, titleH + (barH - 48) / 2, lcdW, 48);
@@ -103,6 +114,9 @@ public:
         rx -= 12; pillRect = { rx - 122, cy - 9, 122, 18 };
         { const bool tr = (bool) app.song.pget ("cbTransport", true), md = (bool) app.song.pget ("cbModes", true); for (auto* b : { &stop, &play, &rec, &capB, &replB }) b->setVisible (tr); cycle.setVisible (md); count.setVisible (md); metro.setVisible (md); }
         statusRect = {}; lufsRect = {}; meterRect = pillRect; master.setBounds (pillRect);
+       #if JUCE_MAC
+        if (swiftBar != nullptr) { swiftView.setBounds (getLocalBounds()); hideLegacy(); }
+       #endif
     }
 
     void paint (juce::Graphics& g) override
@@ -255,6 +269,75 @@ public:
         }
     }
     bool wideLcd = false;
+
+    // ---- the SwiftUI control bar (src/swiftui/ControlBarView.swift), used by the real app; the self-test keeps the drawn one ----
+   #if JUCE_MAC
+    static bool useSwiftUI()
+    {
+        static const bool v = ! juce::JUCEApplication::getCommandLineParameters().contains ("--test") && ! juce::JUCEApplication::getCommandLineParameters().contains ("--juce-ui");
+        return v;
+    }
+    void* swiftBar = nullptr; juce::NSViewComponent swiftView; juce::String lastSwiftState;
+    static void swiftTrampoline (void* ctx, int id, double v)
+    {
+        juce::MessageManager::callAsync ([safe = juce::Component::SafePointer<ControlBar> ((ControlBar*) ctx), id, v] { if (safe != nullptr) safe->swiftAction (id, v); });
+    }
+    void startSwiftUI()
+    {
+        if (! useSwiftUI()) return;
+        swiftBar = overdubControlBarCreate (&ControlBar::swiftTrampoline, this);
+        swiftView.setView (overdubControlBarView (swiftBar));
+        addAndMakeVisible (swiftView);
+        hideLegacy();
+    }
+    void hideLegacy() { for (auto* b : { &lib, &insp, &edit, &mix, &home, &stop, &pauseB, &play, &rec, &cycle, &metro, &count, &undoB, &redoB, &screensB, &fullB, &helpB, &importB, &smartB, &capB, &replB, &clrB, &tunB, &solB, &listB, &noteB, &loopB, &brwB }) b->setVisible (false); master.setVisible (false); }
+    void swiftAction (int id, double v)
+    {
+        IconButton* map[] = { &lib, &insp, &helpB, &importB, &smartB, &mix, &edit, app.isPlaying() ? &stop : &home, &play, &rec, &capB, &replB, &cycle, &clrB, &tunB, &solB, &count, &metro, &listB, &noteB, &brwB };
+        if (id >= 0 && id < 21) { if (map[id]->onClick) map[id]->onClick(); return; }
+        if (id == 21) { wideLcd = ! wideLcd; app.song.pset ("lcdWide", wideLcd); resized(); if (auto* p = getParentComponent()) p->resized(); return; }
+        if (id == 22)       // the tempo: the same click the drawn display answers
+        {
+            auto src = juce::Desktop::getInstance().getMainMouseSource(); auto pt = tempoRect.getCentre().toFloat();
+            juce::MouseEvent e (src, pt, juce::ModifierKeys(), 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, this, this, juce::Time::getCurrentTime(), pt, juce::Time::getCurrentTime(), 1, false);
+            mouseDown (e); mouseUp (e); return;
+        }
+        if (id == 30) master.setValue (v);
+    }
+    void pushSwiftState()
+    {
+        if (swiftBar == nullptr) return;
+        auto& s = app.song; const auto tm = s.map(); const double p = app.position();
+        const int barIdx = tm.barAt (p); const double unit = tm.unitAt (p), inBar = p - tm.barStart (barIdx);
+        const int bar = barIdx + 1, beat = (int) (inBar / unit + 1.0e-9) + 1; const double inBeat = inBar - (beat - 1) * unit;
+        const int div = (int) (inBeat / 0.25 + 1.0e-9) + 1, tick = (int) (std::fmod (inBeat, 0.25) / 0.25 * 240.0) + 1;
+        const double sec = juce::jmax (0.0, tm.secondsAtBeat (p));
+        auto fmt = [&] (double b) { const int bi = tm.barAt (b); const double u = tm.unitAt (b), ib = b - tm.barStart (bi); const int be = (int) (ib / u + 1.0e-9) + 1; const double inb = ib - (be - 1) * u;
+                                   return juce::String (bi + 1).paddedLeft ('0', 4) + "  " + juce::String (be) + "  " + juce::String ((int) (inb / 0.25 + 1.0e-9) + 1) + "  " + juce::String ((int) (std::fmod (inb, 0.25) / 0.25 * 240.0) + 1).paddedLeft ('0', 3); };
+        const double bpm = tm.bpmAtBeat (p);
+        auto* o = new juce::DynamicObject(); juce::var v (o);
+        auto setb = [&] (const char* k, bool b) { o->setProperty (k, b); };
+        setb ("playing", app.isPlaying()); setb ("rec", app.recording); setb ("cycle", s.cycleOn); setb ("metro", s.metronome); setb ("count", s.countIn); setb ("counting", app.isCountingIn());
+        setb ("lib", app.showLibrary); setb ("insp", app.showInspector); setb ("smart", app.bottom == BottomPane::smart); setb ("mixer", app.bottom == BottomPane::mixer);
+        setb ("edit", app.bottom != BottomPane::none && app.bottom != BottomPane::mixer); setb ("wide", wideLcd);
+        o->setProperty ("title", (app.projectFile.existsAsFile() ? app.projectFile.getFileNameWithoutExtension() : juce::String ("Untitled")) + " - Tracks");
+        o->setProperty ("bar3", juce::String (bar).paddedLeft ('0', 3)); o->setProperty ("beat", juce::String (beat));
+        o->setProperty ("bpm", juce::String (bpm, bpm == std::floor (bpm) ? 0 : 2)); o->setProperty ("bpmFull", juce::String (bpm, 4));
+        o->setProperty ("sig", juce::String (tm.numAt (p)) + "/" + juce::String (tm.denAt (p))); o->setProperty ("den", "/" + juce::String (tm.denAt (p) * 4));
+        o->setProperty ("key", juce::String (Chords::noteNames[s.key]) + (s.minor ? "min" : "maj")); o->setProperty ("bars", s.bars);
+        o->setProperty ("time", juce::String::formatted ("%02d:%02d:%02d:%02d.%02d", (int) (sec / 3600), (int) std::fmod (sec / 60, 60.0), (int) std::fmod (sec, 60.0), (int) (std::fmod (sec, 1.0) * 30.0), (int) (std::fmod (sec * 30.0, 1.0) * 80.0)));
+        o->setProperty ("barStr", juce::String (bar).paddedLeft ('0', 4) + "  " + juce::String (beat) + "  " + juce::String (div) + "  " + juce::String (tick).paddedLeft ('0', 3));
+        o->setProperty ("loc1", fmt (s.cycleStart)); o->setProperty ("loc2", fmt (s.cycleEnd));
+        o->setProperty ("cpu", (double) app.engine.cpuLoad()); o->setProperty ("peak", (double) juce::jlimit (0.0f, 1.0f, Theme::gainToPos (app.engine.masterPeak.load())));
+        const auto json = juce::JSON::toString (v, true);
+        if (json == lastSwiftState) return;
+        lastSwiftState = json; overdubControlBarSet (swiftBar, json.toRawUTF8());
+    }
+   #else
+    void startSwiftUI() {}
+    void pushSwiftState() {}
+    void hideLegacy() {}
+   #endif
     juce::Rectangle<int> lufsRect, statusRect, pillRect;
     std::vector<juce::Rectangle<int>> caps;
     void toggleFullScreen()
@@ -372,6 +455,7 @@ private:
     void timerCallback() override
     {
         play.setOn (app.isPlaying()); rec.setOn (app.recording);
+        if (swiftBar != nullptr) { pushSwiftState(); return; }
         repaint (lcd); repaint (meterRect);
     }
 };

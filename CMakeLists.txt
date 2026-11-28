@@ -30,6 +30,32 @@ target_sources(Overdub PRIVATE src/Main.cpp)
 if(APPLE)
     target_sources(Overdub PRIVATE src/MacWindow.mm src/StemModel.mm src/NativeMenu.mm)
     target_link_libraries(Overdub PRIVATE "-framework CoreML" "-framework PDFKit" "-framework AVFoundation" "-framework CoreMedia" sqlite3)
+    # the SwiftUI parts of the interface (src/swiftui): built with swiftc into a static library and hosted inside the JUCE window
+    execute_process(COMMAND xcrun --show-sdk-path OUTPUT_VARIABLE OVERDUB_SDK OUTPUT_STRIP_TRAILING_WHITESPACE)
+    execute_process(COMMAND xcrun --find swiftc OUTPUT_VARIABLE OVERDUB_SWIFTC OUTPUT_STRIP_TRAILING_WHITESPACE)
+    get_filename_component(OVERDUB_SWIFT_BIN "${OVERDUB_SWIFTC}" DIRECTORY)
+    set(OVERDUB_SWIFT_ARCH "${CMAKE_HOST_SYSTEM_PROCESSOR}")
+    if(CMAKE_OSX_ARCHITECTURES)
+        list(GET CMAKE_OSX_ARCHITECTURES 0 OVERDUB_SWIFT_ARCH)
+    endif()
+    set(OVERDUB_SWIFT_OS "${CMAKE_OSX_DEPLOYMENT_TARGET}")
+    if(NOT OVERDUB_SWIFT_OS)
+        set(OVERDUB_SWIFT_OS 12.0)
+    endif()
+    set(OVERDUB_SWIFT_DIR "${CMAKE_BINARY_DIR}/swiftui")
+    file(GLOB OVERDUB_SWIFT_SOURCES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/swiftui/*.swift")
+    add_custom_command(OUTPUT "${OVERDUB_SWIFT_DIR}/libOverdubUI.a" "${OVERDUB_SWIFT_DIR}/OverdubUI-Swift.h"
+        COMMAND ${CMAKE_COMMAND} -E make_directory "${OVERDUB_SWIFT_DIR}"
+        COMMAND "${OVERDUB_SWIFTC}" -emit-library -static -parse-as-library -module-name OverdubUI -O
+                -target ${OVERDUB_SWIFT_ARCH}-apple-macos${OVERDUB_SWIFT_OS} -sdk "${OVERDUB_SDK}"
+                -emit-objc-header -emit-objc-header-path "${OVERDUB_SWIFT_DIR}/OverdubUI-Swift.h"
+                -o "${OVERDUB_SWIFT_DIR}/libOverdubUI.a" ${OVERDUB_SWIFT_SOURCES}
+        DEPENDS ${OVERDUB_SWIFT_SOURCES} VERBATIM)
+    add_custom_target(OverdubUI DEPENDS "${OVERDUB_SWIFT_DIR}/libOverdubUI.a")
+    add_dependencies(Overdub OverdubUI)
+    target_include_directories(Overdub PRIVATE "${OVERDUB_SWIFT_DIR}")
+    target_link_libraries(Overdub PRIVATE "${OVERDUB_SWIFT_DIR}/libOverdubUI.a" "-framework SwiftUI"
+        "-L${OVERDUB_SDK}/usr/lib/swift" "-L${OVERDUB_SWIFT_BIN}/../lib/swift/macosx" "-Wl,-rpath,/usr/lib/swift")
     add_custom_command(TARGET Overdub POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy "${CMAKE_CURRENT_SOURCE_DIR}/THIRD_PARTY_NOTICES.md" "$<TARGET_BUNDLE_DIR:Overdub>/Contents/Resources/THIRD_PARTY_NOTICES.md")
     # the compiled Demucs model (see models/): copied into the app bundle's Resources
     if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/models/htdemucs.mlmodelc)

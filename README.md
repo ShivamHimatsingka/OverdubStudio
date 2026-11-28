@@ -145,3 +145,6 @@ JUCE, signalsmith-stretch and linear are submodules. The Core ML stem-separation
 
 ## Logic Pro 13 interface work
 How the interface was matched to Logic Pro 13.0, what was measured and what was left out on purpose: `ref/REPLICA_REPORT.md`, `UI_FRAMEWORK.md` (sections 8 and 9), `ref/pixel_diff_report.md`, `scripts/pixel_diff.py`.
+
+## SwiftUI
+The control bar of the running app is SwiftUI (`src/swiftui/ControlBarView.swift`), compiled with `swiftc` into a static library by CMake and hosted in the JUCE window through `NSHostingView` (`src/MacWindow.mm`). The C++ side pushes its state in as JSON about 30 times a second and receives button presses as numeric ids. The rest of the interface is still JUCE. Building needs Xcode (the Swift toolchain). Start with `--juce-ui` to use the drawn control bar instead; the self-test (`--test`) always uses the drawn one.

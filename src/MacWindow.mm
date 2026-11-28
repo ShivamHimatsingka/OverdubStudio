@@ -2,6 +2,7 @@
 // dark Aqua appearance, and no title text. Everything else about the window stays a regular NSWindow.
 #import <Cocoa/Cocoa.h>
 #import <PDFKit/PDFKit.h>
+#import "OverdubUI-Swift.h"
 
 void overdubApplyNativeChrome (void* nsViewHandle, bool glass)
 {
@@ -105,4 +106,24 @@ bool overdubWritePdf (const char* const* pngPaths, int count, const char* outPat
         }
         return [doc writeToFile: [NSString stringWithUTF8String: outPath]] ? true : false;
     }
+}
+
+
+// ---- the SwiftUI control bar (src/swiftui/ControlBarView.swift) ----
+void* overdubControlBarCreate (void (*cb) (void*, int, double), void* ctx)
+{
+    ODControlBar* bar = [[ODControlBar alloc] init];
+    bar.onAction = ^(NSInteger id, double v) { cb (ctx, (int) id, v); };
+    return (void*) CFBridgingRetain (bar);
+}
+void* overdubControlBarView (void* h) { return (__bridge void*) ((__bridge ODControlBar*) h).view; }
+void overdubControlBarSet (void* h, const char* json)
+{
+    NSData* data = [NSData dataWithBytes: json length: strlen (json)];
+    id obj = [NSJSONSerialization JSONObjectWithData: data options: 0 error: nil];
+    if ([obj isKindOfClass: [NSDictionary class]]) [((__bridge ODControlBar*) h) setState: (NSDictionary*) obj];
+}
+void overdubControlBarDestroy (void* h)
+{
+    ODControlBar* bar = (__bridge ODControlBar*) h; bar.onAction = nil; CFRelease (h);
 }
