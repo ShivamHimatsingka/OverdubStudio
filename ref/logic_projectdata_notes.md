@@ -1,6 +1,6 @@
 # Logic / GarageBand `ProjectData` — what is known (reverse-engineered, not official)
 
-Method: REA byte-entropy and byte inspection of real projects; ground truth taken from each project's `WindowImage.jpg` (a screenshot of the Tracks window, so region
+Method: REA byte-entropy and byte inspection of real projects; ground truth taken from each project's `WindowImage.jpg` (the project's stored Tracks-window preview, so region
 positions can be read off it) and from the audio files in `Media/Audio Files`.
 
 Container
@@ -35,7 +35,7 @@ Seen but not decoded
 
 Region placement (decoded, checked against the Tracks window of a real project)
 - In an `MSeq` record, with `e` = the byte after the name string (name length is the u16 at the string, excluding NUL): u32 at e+60 = region length in ticks (3840 per bar), u32 at e+224 = region start in ticks from bar 1.
-  Found: lengths 86, 82, 86, 31 bars and starts 0, 0, 1, 50 bars for four regions, which matches the screenshot (the last region starts at bar 51 and runs to about bar 82).
+  Found: lengths 86, 82, 86, 31 bars and starts 0, 0, 1, 50 bars for four regions, which matches the stored preview (the last region starts at bar 51 and runs to about bar 82).
 - Some records are shifted by one byte: the value then reads as (true << 8); the importer shifts it back when it is above 2,000,000 and a multiple of 256.
 - Other layouts (e.g. a region literally named "MIDI Region") give absurd values; the importer then falls back to the bar of the first note.
 
@@ -75,13 +75,13 @@ AUDIO REGION PLACEMENT (decoded; checked against the Tracks window of a real pro
 - `AuCn` = channel configuration records (one per strip family); not sends.
 - Sends: still not found. Bytes +128..+131 of an AuCO record hold what look like bus numbers (aux strips 08..0b, instrument strips ff ff), the rest of the strip has no recognisable send slots.
 
-FADER LAW (corrected; checked against the mixer screenshot of a real project)
+FADER LAW (corrected; checked against a real project's mixer)
 - dB = 40 * log10 (value / 90) for the 0..127 byte at +121: 35 -> -16.2 dB, 55 -> -8.4, 69 -> -4.6, 95 -> +1.0, 113 -> +4.0, 127 -> +6.0. Linear gain = (value / 90)^2. (The earlier cubic law was wrong.)
 
-SENDS (decoded; checked on the mixer screenshot of a real project: Bus 1 / Bus 2 / Bus 5)
+SENDS (decoded; checked on a real project's mixer: Bus 1 / Bus 2 / Bus 5)
 - A send is a 112-byte "AuCU" record inside the sending strip with 0x48 at +36 (u32), the slot number (0..7) at +18, a flag at +52, the level at +53 (0..127, same law as the fader), the receiving bus number + 1 at +56,
   and the 16-byte UUID of the receiving channel strip at +96..+111. The same 16 bytes appear in the first 420 bytes of the receiving strip's own AuCO record (that is how the target is found).
-- Bus numbers are not strip numbers: "Aux 19" received Bus 5 (+56 = 6); the screenshot shows "Bus 5" on the strip whose send goes there.
+- Bus numbers are not strip numbers: "Aux 19" received Bus 5 (+56 = 6); the mixer shows "Bus 5" on the strip whose send goes there.
 - Other 0x48 records with slot numbers like 23 and +56 = 67 are not sends (ignored by the slot < 8 test).
 - Byte +42 of a send was 1 for the second send of one strip (maybe pre-fader); not used.
 - The header of each strip has one 32-bit flag per send slot starting at +168 (1 = slot used).
@@ -95,7 +95,7 @@ The open LogicProFormatWriter project (jonkubis, MIT) documents the whole contai
 - Arrange rows: Trak records at idx 0x40000 with link2 == 0, ordered by link1; the row number (1-based) is the track number in placements. Each row's name comes from the Environment object whose idx>>16 equals the row's slot (u32 at +0x2c).
 - Placements (arrange stream idx 0x40000): 80-byte events anchored by 0x89 at +0x17 and 0x8a at +0x37: status 0x24 audio (+0x28 region number k, +0x2c file index*4), 0x20 MIDI (+0x20 = content cluster*4). Audio region objects are AuRg with idx = file<<18 and k at header +0x0c; file names are in AuFl.
 - Audio region: trim-in at pay+6, length in frames at pay+0x16, fades in the EDAF descriptor.
-Verified on 40 real projects: tempo and signature match MetaData in every project; names, rows, regions and mixer match the Tracks window screenshots of the two projects used as ground truth.
+Verified on 40 real projects: tempo and signature match MetaData in every project; names, rows, regions and mixer match the stored Tracks-window previews of the two projects used as ground truth.
 Still not decoded anywhere: automation lanes (the lane-code meaning), region gain, sysex events.
 
 AUTOMATION (decoded 2026-11-17 from a project made in Logic 12.3.1 with known fader/pan values, plus 168 automation sequences in 40+ projects)
