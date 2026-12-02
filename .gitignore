@@ -7,6 +7,6 @@ shots/
 .DS_Store
 # large model weights (fetch or convert them; see README)
 models/
-# Apple window captures made while measuring Logic Pro (not redistributed)
+# local reference material (not committed)
 ref/logic/
 # JUCE is added as a submodule

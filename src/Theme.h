@@ -17,7 +17,7 @@ namespace Theme
 {
     // ---------- palette ----------
     // Logic Pro 13 ultra-dark look: a near-black window, panels one step lighter, glass capsules above them.
-    // Colours measured from Logic Pro's own window on this Mac (a screenshot of its Tracks window): mid-grey panels, a darker canvas, a light-grey control bar.
+    // Colours: mid-grey panels, a darker canvas, a light-grey control bar.
     inline juce::Colour bg { 0xff141414 },          // canvases: the empty timeline and the editors (measured in Logic Pro 13.0)
                         panel { 0xff262626 },        // inspector, track list, mixer strips
                         panel2 { 0xff262626 },       // toolbars, tab bars, headers

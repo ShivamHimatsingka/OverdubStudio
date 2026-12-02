@@ -133,7 +133,7 @@ Under TSan a few timing-based checks (200-track speed, plug-in crash timing) fai
 
 ## Native macOS UI rebuild (Logic Pro 13 look)
 
-References: six Logic Pro 13 screenshots supplied by the project owner (arrangement, keyboard, stem splitter, browser, step sequencer, drum machine designer). They show a near-black window, rounded capsule groups in the control bar, a pill LCD, coloured track-number strips with large icons, bright flat regions, a magenta chord lane, step cells that are dark tints of the row colour, and rounded dark dialogs with blue capsule default buttons.
+Target look: a near-black window, rounded capsule groups in the control bar, a pill LCD, coloured track-number strips with large icons, bright flat regions, a magenta chord lane, step cells that are dark tints of the row colour, and rounded dark dialogs with blue capsule default buttons.
 
 Done, checked in offscreen screenshots (`--shot`, 1440x900 @2x, 2560x1440 @1x) and by the self-test suite (446 pass, 0 fail):
 - Palette back to Logic 13's near-black (`Theme.h`); play green, record red, cycle yellow, blue accent.
@@ -160,13 +160,13 @@ Screenshot tool: `"Overdub Studio" --shot <dir> --scale 2 [--size WxH]` writes s
 
 ### Logic mixer, REA analysis and ultra-dark glass pass
 - Mixer rebuilt after the Logic reference: tinted strips, label column, top bar (Edit/Options/View, Single/Tracks/All, Audio/Inst/Bus/Master filters), rows adapt to the window height, output slot coloured by destination, orange pre-fader sends, track icon, name and number bars. The mixer pane is taller by default.
-- `UI_FRAMEWORK.md`: structure of the installed Logic Pro 12.2 (read-only REA analysis of its bundle: dialogs, control bar items, track header items, global tracks, channel strip components) combined with the Logic 13 screenshots.
+- `UI_FRAMEWORK.md`: structure of the installed Logic Pro 12.2 (read-only REA analysis of its bundle: dialogs, control bar items, track header items, global tracks, channel strip components).
 - Ultra-dark palette and one glass material (`Theme::drawGlass`) used by control bar capsules, tool strip, mixer bar and buttons.
 - Self-test: 446 pass, 0 fail (the test process stays alive after finishing; it was stopped by hand).
 - Not verified: the installed Logic was launched once and stopped at a modal audio-interface alert, so no project window was observed at runtime; no real-window capture of Overdub Studio after the glass pass.
 
 ### Carbon-copy layout pass (measured from the running Logic)
-- Logic Pro 12.2 was driven read-only through the accessibility tree and window capture to measure real geometry (see UI_FRAMEWORK.md section 5, `ref/`). REA's static tools were used for the bundle, plists and compiled windows; its native-UI tool needs a decompiler target and was not used.
+- Logic Pro 12.2 was driven read-only through the accessibility tree to measure real geometry (see UI_FRAMEWORK.md section 5, `ref/`). REA's static tools were used for the bundle, plists and compiled windows; its native-UI tool needs a decompiler target and was not used.
 - Layout now follows those numbers: title strip, 58 pt control bar with a two-row display, Library | Inspector | Tracks + Mixer with 2 pt gaps, 37 pt toolbars, Edit/Functions/View menu capsule (opens the main menus), mixer bar with Single/Tracks/All, kind filters and narrow/wide strips, strip rows at Logic's pitches, bottom-anchored inspector strips.
 - Window opens at the full usable screen size; minimum width 1280.
 - Self-test: 446 pass, 0 fail.

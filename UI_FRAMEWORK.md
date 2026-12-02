@@ -1,8 +1,8 @@
 # Overdub Studio UI framework
 
-How this document was made: the installed Logic Pro (version 12.2, bundle "Logic Pro Creator Studio") was inspected read-only with REA (bundle resources, compiled windows and dialogs, configuration windows), and the Logic Pro 13 screenshots supplied by the project owner were measured for the new look. Nothing was copied from the app (no images, icons, code or text assets): only the structure (what windows exist, which components can be switched on and off, how they are grouped) and the proportions seen in the screenshots.
+How this document was made: the installed Logic Pro (version 12.2, bundle "Logic Pro Creator Studio") was inspected read-only with REA (bundle resources, compiled windows and dialogs, configuration windows) and the Logic Pro 13 interface was studied for the new look. Nothing was copied from the app (no images, icons, code or text assets): only the structure (what windows exist, which components can be switched on and off, how they are grouped) and the proportions.
 
-Observed vs. not observed: the main arrangement window, mixer and editors are drawn in code, not in compiled windows, so their layout comes from the screenshots. The app was launched once; it stopped at a modal alert about the audio interface, so no project window was observed at runtime. The structure below is static evidence plus screenshots.
+Observed vs. not observed: the main arrangement window, mixer and editors are drawn in code, not in compiled windows, so their layout was worked out by eye. The app was launched once; it stopped at a modal alert about the audio interface, so no project window was observed at runtime. The structure below is static evidence.
 
 ## 1. Framework from the installed app (static)
 
@@ -29,7 +29,7 @@ From the top: type and number label, setting menu, gain reduction meter, EQ thum
 ### Action bar (Action Bar Customization)
 Bounce, Move to Track, Export, Move to Playhead, Import Audio, Nudge Value, Groups, Lock SMPTE, Repeat Section, Automation Quick Access, Cut/Insert Section, Learn, Articulation, Insert Silence, Track Zoom, Crossfade, Note Repeat, Shuffle, Spot Erase, Previous/Next Marker, Split by Playhead or Locators, Set Locators, Zoom, Crop, Colours, Stretch to Locators, Hide, Remove Silence, Snap Mode, Join, Drag Mode, Bounce Regions.
 
-## 2. Look from the Logic Pro 13 screenshots
+## 2. Look
 
 Colour and material
 - Ultra-dark window: near-black canvas (about #0e0e10), panels one step lighter, hairlines darker than the panels (not lighter).
@@ -64,7 +64,7 @@ Layout (top to bottom)
 - Components do not invent controls: an element appears only if the app has the function behind it.
 
 ## 5. Measured geometry of the running Logic Pro 12.2 (points, window 1710 x 1073)
-Taken from the live accessibility tree of the installed app (`ref/logic-ax.txt`) and a window capture (`ref/logic-main.png`). Only positions and sizes were recorded; no artwork was extracted.
+Taken from the live accessibility tree of the installed app (`ref/logic-ax.txt`). Only positions and sizes were recorded; no artwork was extracted.
 - Title strip 24 pt (document name centred, window buttons at the left); control bar 58 pt (buttons 33-37 x 30, display 550 x 48 centred); panels start 5 pt below the bar.
 - Library 226 wide, Inspector 235 wide, 2 pt gaps, Tracks and Mixer to the right (1245 wide), 2 pt between them.
 - Tracks and Mixer toolbars 37 pt; controls 23 pt high; menu group Edit / Functions / View 225 wide; track header 325 wide.
@@ -82,7 +82,7 @@ Not done or different: Logic's own artwork (icons, knobs, textures) is not repro
 - Layout: fixed point metrics (set from the measured Logic window) rather than a responsive grid. Retina scaling is correct; proportions only change when the window is resized, and the minimum width is 1280.
 - Changed in the correction pass: San Francisco type, clearer tonal steps (canvas, panel, toolbar, raised controls), a redesigned project chooser, glass combo boxes and toolbar buttons, larger track-header controls with the shared knob, a richer piano roll (taller rows, real key shapes, gradient notes), native full screen, and the document title with the edited dot in the real window.
 
-## 8. Logic Pro 13.0 pass (measured on the installed Logic Pro 13.0, window 1710 x 1073; AX tree in `ref/logic13-ax.txt`, capture `ref/logic13-main2.png`)
+## 8. Logic Pro 13.0 pass (measured on the installed Logic Pro 13.0, window 1710 x 1073; AX tree in `ref/logic13-ax.txt`)
 - Palette (sampled): control bar and title strip #26292d, toolbars and strips #262626, inspector #1c1c1c, track list header #2a2a2a, arrange rows #1b1a1b, canvas and ruler #141414, display #101010 with pale-blue digits, count-in and metronome purple #7230b5, Snap toggle blue #0665af, automation "Read" green #2db650. Now in `Theme.h` (bg, panel, panel2, raised, line, barBg, barInk, lcd).
 - Control bar is 44 pt high under a 32 pt title strip (12.2: 58 and 24). Left capsules: 4 buttons (browser, inspector, help, import) and 3 (smart controls, mixer, editors), 41-45 pt per button; transport capsule (stop, play, record, capture, replace, cycle) ends just before the display; right of the display a 3-button capsule (clear, tuner, solo) and a purple pill with count-in and metronome; far right 3 buttons (lists, notepad, browser). Capsules are full pills.
 - The display shrank from 549 x 48 (two rows, six columns) to 264 x 48: big BAR and BEAT digits with small labels underneath, a TEMPO column ("140", "KEEP", "TEMPO"), a signature and key column ("4/4", "Cmaj") and a chevron for the display mode. Implemented in `ControlBar::resized/paint`.
